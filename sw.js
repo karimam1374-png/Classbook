@@ -1,6 +1,6 @@
 /* Service Worker — اجرای کامل آفلاین (آکادمی ایران / ClassBook)
    با هر نسخهٔ جدید، عدد CACHE_VERSION را یکی بالا ببرید تا کش قدیمی پاک شود. */
-const CACHE_VERSION = 'classbook-v294-offline-1';
+const CACHE_VERSION = 'classbook-v296-offline-1';
 const CORE = [
   './',
   'index.html',
@@ -14,7 +14,10 @@ const CORE = [
 self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(CACHE_VERSION)
-      .then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'reload' }))))
+      .then(c => Promise.all(CORE.map(u =>
+        fetch(new Request(u, { cache: 'reload' })).then(r => { if (!r.ok) throw new Error(u); return c.put(u, r); })
+          .catch(err => { if (u === './' || u === 'index.html' || u === 'manifest.json') throw err; })
+      )))
       .then(() => self.skipWaiting())
   );
 });

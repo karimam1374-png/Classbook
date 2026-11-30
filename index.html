@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f766e"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>آکادمی ایران | دفتر مدیریت کلاسی</title>
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0f766e"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="آکادمی ایران"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><title>آکادمی ایران | دفتر مدیریت کلاسی</title>
 <style>
 :root{--bg:#f6f7f4;--c:#fff;--t:#1d2b2a;--m:#6b7a78;--a:#0f766e;--l:#d9e2df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121a19;--c:#1b2625;--t:#e6eeec;--m:#92a3a0;--a:#2dd4bf;--l:#2c3b39}}
@@ -772,7 +772,7 @@ const css=fontCss()+'*{box-sizing:border-box}body{margin:0;background:#fff;font-
 return `<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>${css}</style></head><body><div class="pg"><div class="hd">${LOGO}<div class="br">آکادمی ایران</div><small>${E(Z.school)}${Z.cls?' — '+E(Z.cls):''}${Z.year?'<br>سال تحصیلی '+E(Z.year):''}</small><h1>گزارش وضعیت ارزیابی عملکرد دانش‌آموزان در منزل${Z.cls?' — کلاس '+E(Z.cls):''}</h1><h2>${E(I.lab)}</h2><span class="ch">${E(I.full)}</span></div><div class="st3"><div class="t" style="border-top:4px solid #16a34a"><b style="color:#16a34a">${fd(ok.length)}</b><span>ثبت‌شده</span></div><div class="t" style="border-top:4px solid #dc2626"><b style="color:#dc2626">${fd(no.length)}</b><span>ثبت‌نشده</span></div><div class="t" style="border-top:4px solid #0f766e"><b style="color:#0f766e">${fd(N)}</b><span>کل دانش‌آموزان</span></div></div><div class="pbw"><i style="width:${pc}%"></i></div><div class="sm">گزارش منزل ${fd(ok.length)} نفر از ${fd(N)} نفر دریافت و ثبت شده است (${fd(pc)}٪)${no.length?' — امتیاز '+fd(no.length)+' نفر هنوز ثبت نشده است.':'.'}</div><h3 style="color:#15803d;border-right-color:#16a34a">✅ گزارش دریافت و ثبت شده (${fd(ok.length)} نفر)</h3>${ok.length?`<div class="ls">${ok.map(i=>row(i,1)).join('')}</div>`:'<div class="em">هنوز گزارش هیچ دانش‌آموزی ثبت نشده است.</div>'}<h3 style="color:#dc2626;border-right-color:#dc2626">⏳ امتیازات ثبت نشده (${fd(no.length)} نفر)</h3>${no.length?`<div class="ls">${no.map(i=>row(i,0)).join('')}</div>`:'<div class="em">🎉 امتیاز همه‌ی دانش‌آموزان ثبت شده است.</div>'}<div class="ft"><span>${Z.teacher?'معلم: '+E(Z.teacher):''}</span><span>تاریخ صدور: ${dt}</span></div></div></body></html>`}
 async function hoSend(){const I=hoInfo(hoCur()),W=HO().w[I.k]||{},no=S.st.filter((_,i)=>!hoHas(i,(W[i]||{}).g)).map(s=>s.n),n=S.st.length-no.length;
 ss('در حال ساخت تصویر…');let f;try{const r=await htmlJpg(hoCard());f=new File([r.blob],'arzyabi-manzel-'+stamp()+'.jpg',{type:'image/jpeg'})}catch(e){ss('');alert('ساخت تصویر در این مرورگر انجام نشد. برنامه را در کروم باز کنید.');return}
-ss('');await sendImg(f,'🏡 گزارش وضعیت ارزیابی عملکرد در منزل\n📆'+I.lab+' ('+I.full+')\n\n✅ ثبت‌شده: '+fd(n)+' نفر | ⏳ ثبت‌نشده: '+fd(no.length)+' نفر\n\nضمن تشکر از همراهی اولیاء گرامی در ثبت بازخورد عملکرد دانش آموزان عزیز در منزل\n\nخواهشمند است سایر اولیاء گرامی در اسرع وقت، نسبت به ثبت امتیازات و همچنین ارسال تاییدیه در قالب فایل صوتی اقدام فرمایند.\n\nبا تشکر و سپاس')}
+ss('');await sendImg(f,'🏡 گزارش وضعیت ارزیابی عملکرد در منزل\n📆'+I.lab+' ('+I.full+')\n\n✅ ثبت‌شده: '+fd(n)+' نفر | ⏳ ثبت‌نشده: '+fd(no.length)+' نفر\n\nضمن تشکر از همراهی اولیاء گرامی در ثبت بازخورد عملکرد دانش آموزان عزیز در منزل'+(no.length?'\n\nخواهشمند است اولیاء گرامی دانش آموزان عزیز\nآقایان\n'+no.join('\n')+'\n\nدر اسرع وقت، نسبت به ثبت امتیازات و همچنین ارسال تاییدیه در قالب فایل صوتی اقدام فرمایند.':'')+'\n\nبا تشکر و سپاس')}
 
 function vbk(){return bkStat()+vbk0()+vauto()+vrm()+vpp()+vnm()+vgct()+vgcw()+vtz()+`<div class="k2"><b>درباره برنامه</b><p class="m">ورژن ${VER} — ساخت ${BUILD}</p></div>`}
 var BUILD='20261129-1200',VER='۲۸۵';
@@ -3039,4 +3039,15 @@ return false}
 try{history.replaceState({cb:1},'')}catch(e){}
 window.addEventListener('popstate',()=>{if(bkStep())bkSync()});
 init();
+</script><script>
+(function(){var dp=null,sa=false;try{sa=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){}
+if(sa)return;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e;try{if(sessionStorage.getItem('cbinsx')==='1')return}catch(x){}
+if(document.getElementById('cbins'))return;
+var b=document.createElement('div');b.id='cbins';b.style.cssText='position:fixed;z-index:99999;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;background:#0f766e;color:#fff;border-radius:22px;padding:8px 8px 8px 14px;font:600 13px Tahoma,sans-serif;box-shadow:0 4px 16px #0006;direction:rtl';
+b.innerHTML='<span>📲 نصب به‌عنوان برنامهٔ مستقل (آفلاین)</span><button id="cbi1" style="background:#fff;color:#0f766e;border:0;border-radius:16px;padding:6px 14px;font:inherit;cursor:pointer">نصب</button><button id="cbi2" style="background:transparent;color:#fff;border:0;font:inherit;font-size:16px;cursor:pointer">✕</button>';
+document.body.appendChild(b);
+document.getElementById('cbi1').onclick=function(){b.remove();if(dp){dp.prompt();dp=null}};
+document.getElementById('cbi2').onclick=function(){b.remove();try{sessionStorage.setItem('cbinsx','1')}catch(x){}}});
+window.addEventListener('appinstalled',function(){var b=document.getElementById('cbins');if(b)b.remove()});})();
 </script></body></html>
