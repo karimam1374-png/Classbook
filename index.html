@@ -3050,4 +3050,166 @@ document.body.appendChild(b);
 document.getElementById('cbi1').onclick=function(){b.remove();if(dp){dp.prompt();dp=null}};
 document.getElementById('cbi2').onclick=function(){b.remove();try{sessionStorage.setItem('cbinsx','1')}catch(x){}}});
 window.addEventListener('appinstalled',function(){var b=document.getElementById('cbins');if(b)b.remove()});})();
+</script><style id="uiv2">/* ===== UI v2 — تم «زمرد و زر» ===== */
+:root{--g:#e5b84b;--g2:#f3d27a;--tint:#e4f0ed;--tint2:#f1f7f5;--hd1:#083f3b;--hd2:#0f766e;--ok:#15803d;--no:#b91c1c;--sh1:0 1px 2px rgba(8,63,59,.07),0 8px 22px -10px rgba(8,63,59,.22);--sh2:0 2px 4px rgba(8,63,59,.08),0 16px 36px -14px rgba(8,63,59,.32);--r:16px;
+--bg:#edf3f1;--c:#ffffff;--t:#12302c;--m:#587069;--a:#0c6d65;--l:#d3e1dd}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1312;--c:#142120;--t:#e8f1ef;--m:#8fa7a3;--a:#37d9c4;--l:#24383a;--tint:#193230;--tint2:#112221;--hd1:#04201e;--hd2:#0b4f4a;--ok:#4ade80;--no:#f87171;--sh1:0 1px 2px rgba(0,0,0,.4),0 8px 22px -10px rgba(0,0,0,.6);--sh2:0 2px 4px rgba(0,0,0,.5),0 16px 36px -14px rgba(0,0,0,.7)}}
+:root[data-theme="dark"]{--bg:#0b1312;--c:#142120;--t:#e8f1ef;--m:#8fa7a3;--a:#37d9c4;--l:#24383a;--tint:#193230;--tint2:#112221;--hd1:#04201e;--hd2:#0b4f4a;--ok:#4ade80;--no:#f87171;--sh1:0 1px 2px rgba(0,0,0,.4),0 8px 22px -10px rgba(0,0,0,.6);--sh2:0 2px 4px rgba(0,0,0,.5),0 16px 36px -14px rgba(0,0,0,.7)}
+
+body{background-color:var(--bg);background-image:radial-gradient(900px 380px at 100% -8%,rgba(15,118,110,.13),transparent 62%),radial-gradient(700px 360px at 0% 0%,rgba(229,184,75,.11),transparent 58%);background-attachment:fixed;background-repeat:no-repeat;letter-spacing:.1px}
+::selection{background:var(--g);color:#3a2a00}
+:focus-visible{outline:2px solid var(--g);outline-offset:2px}
+*{scrollbar-width:thin;scrollbar-color:var(--l) transparent}
+
+/* سربرگ */
+header{background:linear-gradient(115deg,var(--hd1) 0%,var(--hd2) 62%,#139a8d 100%);padding:9px 12px;box-shadow:0 1px 0 rgba(255,255,255,.08) inset,0 3px 0 -1px var(--g),0 10px 26px -8px rgba(4,32,30,.55)}
+.h1{align-items:center}.h1 svg{width:34px;height:34px;flex:0 0 34px;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.br2{font-weight:700;font-size:17px;letter-spacing:.2px}.br2 small{font-weight:400;opacity:.78;font-size:12px}
+#mb{width:38px;height:38px;border-radius:12px;align-items:center;justify-content:center;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);transition:background .15s}
+#mb:active{background:rgba(255,255,255,.24)}
+#nvl{color:var(--g2);font-weight:700;letter-spacing:.2px}
+#ss{color:rgba(255,255,255,.8)}
+#sv{padding:6px 16px;border-radius:999px;background:linear-gradient(180deg,var(--g2),var(--g));color:#3a2a00;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.5);transition:transform .12s}
+#sv:active{transform:scale(.95)}
+
+main{padding-top:14px}
+h3{font-size:16.5px;color:var(--t);display:flex;align-items:center;gap:8px;margin:16px 0 8px}
+h3::before{content:"";width:5px;height:18px;border-radius:3px;background:linear-gradient(var(--g2),var(--g));flex:0 0 5px}
+
+/* منوی کناری */
+nav{width:262px;background:var(--c);border-radius:24px 0 0 24px;box-shadow:-18px 0 50px rgba(4,32,30,.45)}
+nav .dh{margin:0 0 8px;padding:calc(16px + env(safe-area-inset-top,0px)) 18px 18px;color:#fff;background:linear-gradient(135deg,var(--hd1),var(--hd2));border-bottom:3px solid var(--g);border-radius:0 0 22px 0;font-weight:700}
+nav button{width:calc(100% - 20px);margin:2px 10px;border:0;border-radius:13px;padding:13px 16px;font-size:15.5px;transition:background .15s}
+nav button:active{background:var(--tint)}
+nav .on{background:linear-gradient(270deg,var(--tint),transparent);color:var(--a);font-weight:700;box-shadow:inset -4px 0 var(--g)}
+#nvt{background:linear-gradient(180deg,var(--hd2),var(--hd1));box-shadow:0 4px 14px rgba(0,0,0,.3);border-left:2px solid var(--g)}
+
+/* منوی اصلی */
+.mg{gap:12px}
+.mt{position:relative;overflow:hidden;border-radius:22px;padding:18px 10px 14px;border:1px solid var(--l);background:linear-gradient(165deg,var(--c) 40%,var(--tint2));box-shadow:var(--sh1);transition:transform .15s,box-shadow .15s}
+.mt::after{content:"";position:absolute;inset:auto 0 0 0;height:3px;background:linear-gradient(90deg,transparent,var(--g),transparent);opacity:.0;transition:opacity .2s}
+.mt:hover{box-shadow:var(--sh2)}.mt:hover::after{opacity:.9}.mt:active{transform:scale(.97)}
+.mt .mi{width:60px;height:60px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:30px;background:linear-gradient(145deg,var(--tint),var(--c));box-shadow:inset 0 0 0 1px var(--l),0 6px 14px -8px rgba(8,63,59,.4)}
+.mt b{font-size:16px;color:var(--t)}.mt small{color:var(--m)}
+
+/* دکمه‌ها و فرم‌ها */
+.bt{background:linear-gradient(135deg,var(--hd2),var(--hd1));color:#fff;border-radius:14px;font-weight:700;padding:12px 16px;box-shadow:0 6px 16px -8px rgba(8,63,59,.7),inset 0 1px 0 rgba(255,255,255,.14);transition:transform .12s,box-shadow .15s}
+.bt:active{transform:scale(.98)}
+.bt.pb{background:linear-gradient(135deg,#2563eb,#1e40af)}.bt.pg{background:linear-gradient(135deg,#16a34a,#166534)}
+select,input:not([type]),textarea,.dbx{border-radius:12px;border:1px solid var(--l);background:var(--c);transition:border-color .15s,box-shadow .15s}
+select:focus,input:not([type]):focus,textarea:focus{outline:0;border-color:var(--a);box-shadow:0 0 0 3px color-mix(in srgb,var(--a) 22%,transparent)}
+.dbx{height:44px;font-weight:700;box-shadow:var(--sh1)}
+.chip{border-radius:999px;border:1px solid var(--l);background:var(--c);color:var(--t);padding:6px 14px;font-weight:700;box-shadow:0 1px 2px rgba(8,63,59,.06);transition:transform .12s,background .15s}
+.chip:active{transform:scale(.95)}
+.chip.on{background:linear-gradient(135deg,var(--hd2),var(--hd1));color:#fff;border-color:var(--g);box-shadow:0 0 0 2px color-mix(in srgb,var(--g) 40%,transparent)}
+.seg{background:var(--tint);border-radius:16px;padding:4px;box-shadow:inset 0 1px 3px rgba(8,63,59,.12)}
+.seg button{border-radius:12px;font-weight:700;color:var(--m);padding:10px 4px;transition:background .15s}
+.seg .on{background:var(--c);color:var(--a);box-shadow:0 2px 8px -2px rgba(8,63,59,.35),0 0 0 1px var(--l);position:relative}
+.seg .on::after{content:"";position:absolute;bottom:3px;left:30%;right:30%;height:3px;border-radius:2px;background:var(--g)}
+.dbtn{border-radius:18px;border-width:0;background:linear-gradient(135deg,var(--hd2),var(--hd1));color:#fff;box-shadow:var(--sh1)}
+
+/* کارت‌ها */
+.k,.k2,.gbox,.xs,.nr,.peg,.xr{border-radius:var(--r);border:1px solid var(--l);background:var(--c);box-shadow:var(--sh1)}
+.k b{font-size:21px;font-weight:800}
+.k2 i{background:var(--tint);border-radius:8px}
+.hob{border-radius:20px;box-shadow:var(--sh2)}
+
+/* جدول‌ها (ثبت تکالیف و حضور و غیاب) */
+.w{border-radius:18px;border:1px solid var(--l);box-shadow:var(--sh1);background:var(--c)}
+th{background:var(--tint);color:var(--a);font-weight:700;border-bottom:2px solid var(--l)}
+th.n{background:var(--tint)}
+.n{box-shadow:-8px 0 10px -8px rgba(8,63,59,.28);border-left:0}
+td{border-bottom:1px solid color-mix(in srgb,var(--l) 70%,transparent)}
+.hwt tr:hover td.n{background:var(--tint2)}
+.wk{border-right:2px solid var(--g)}
+.hwt th .wdl{color:var(--a);font-weight:700;font-size:10.5px}.hwt th .wdl.f{color:var(--no)}
+.hwt th.sel{background:linear-gradient(var(--tint),var(--tint));box-shadow:inset 0 -3px 0 var(--g)}
+.hwt td.sel{box-shadow:inset 1px 0 0 color-mix(in srgb,var(--g) 55%,transparent),inset -1px 0 0 color-mix(in srgb,var(--g) 55%,transparent)}
+.hwt .dt{border-radius:8px;background:var(--c)}
+.c{transition:background .12s,transform .08s}.c:active{transform:scale(.9)}
+.hwt .c{border-radius:0}
+.s1{background:color-mix(in srgb,#22c55e 24%,transparent);color:var(--ok)}
+.s4{background:color-mix(in srgb,#ef4444 24%,transparent);color:var(--no)}
+.a0{background:color-mix(in srgb,#ef4444 26%,transparent);color:var(--no)}
+.a1{background:color-mix(in srgb,#22c55e 26%,transparent);color:var(--ok)}
+.a2{background:color-mix(in srgb,#f59e0b 34%,transparent);color:#b45309}
+.a3{background:color-mix(in srgb,#3b82f6 28%,transparent);color:#1d4ed8}
+.ls.on,.star.on{color:var(--g)}
+
+/* تقویم */
+#calw .bd0{backdrop-filter:blur(4px);background:rgba(4,32,30,.62)}
+.cal{border-radius:28px;box-shadow:var(--sh2),0 0 0 1px var(--l);padding:16px}
+.cdb{border-radius:14px;background:var(--tint2);transition:transform .1s}.cdb:active{transform:scale(.92)}
+.cdb.ct{border:2px solid var(--g)}
+.cdb.cs{background:linear-gradient(135deg,var(--hd2),var(--hd1));box-shadow:0 0 0 2px var(--g)}
+.cg i{color:var(--a);font-weight:700}
+
+/* انتخاب روز شروع ستون‌ها */
+.fwr{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;margin:0 0 10px;padding:10px 12px;border-radius:16px;background:linear-gradient(120deg,var(--tint),var(--tint2));border:1px solid var(--l);border-right:4px solid var(--g)}
+.fwr .fwl{font-weight:700;font-size:13.5px;color:var(--t);flex:1 1 150px}
+.fwr .dbx{flex:0 1 190px;height:40px;font-size:14px}
+.fwr .chip{height:40px;white-space:nowrap}
+.fwr .fwh{flex:1 1 100%;margin:0;font-size:11.5px;color:var(--m);line-height:1.7}
+
+/* اسپلش */
+#sp{background:radial-gradient(120% 90% at 50% 0%,#139a8d 0%,#0a4f4a 52%,#041f1d 100%)}
+#sp svg{width:124px;height:124px;filter:drop-shadow(0 12px 30px rgba(0,0,0,.4))}
+#sp>div:nth-of-type(2){color:var(--g2)!important}
+
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><script id="fwjs">(function(){
+var MNAMES=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
+var FWL=[['-1','اولین روز کاری ماه'],['0','شنبه'],['1','یک‌شنبه'],['2','دوشنبه'],['3','سه‌شنبه'],['4','چهارشنبه']];
+function fwOf(H){return H&&H.fw!=null&&!isNaN(+H.fw)?+H.fw:0}
+function hasData(H,j){return S.st.some(function(_,i){return (H.v&&H.v[i]&&H.v[i][j]!=null)||(H.a&&H.a[i]&&H.a[i][j]!=null)})}
+function lay(mn){
+  var H=S.hm&&S.hm[mn];if(!H||!H.d)return 0;
+  var mnum=MNAMES.indexOf(mn)+1;if(!mnum)return 0;
+  var y=hyr(mnum),jf=jfirst(y,mnum),fw=fwOf(H),used={},free=[],j,d;
+  for(j=0;j<H.d.length;j++){
+    if(hasData(H,j)){var z=md2(H.d[j]);if(z[0]==mnum&&z[1])used[z[1]]=1}else free.push(j)
+  }
+  var d0=1;
+  if(fw>=0){for(d=1;d<=7;d++){if((jf.wd+d-1)%7==fw){d0=d;break}}}
+  var days=[];
+  for(d=d0;d<=jf.len;d++){
+    var wd=(jf.wd+d-1)%7;
+    if(wd>=5||used[d])continue;
+    if(typeof offHol==='function'&&offHol(y,mnum,d))continue;
+    days.push(d)
+  }
+  free.forEach(function(c,k){H.d[c]=days[k]!=null?mnum+'/'+days[k]:''});
+  return Math.min(free.length,days.length)
+}
+function ctrl(k,mn){
+  var H=S.hm[mn],fw=String(fwOf(H));
+  return '<div class="fwr"><span class="fwl">ستون‌های این ماه از چه روزی شروع شود؟</span>'
+   +'<select id="pfw" class="dbx" data-fwk="'+k+'" aria-label="روز شروع ستون‌ها">'
+   +FWL.map(function(o){return '<option value="'+o[0]+'"'+(o[0]===fw?' selected':'')+'>'+o[1]+'</option>'}).join('')
+   +'</select><button type="button" class="chip" data-fwa="'+k+'">📅 چیدن تاریخ‌ها</button>'
+   +'<p class="fwh">با تغییر این گزینه، تاریخ ستون‌های خالیِ همین ماه از آن روز به‌ترتیب چیده می‌شود (پنج‌شنبه، جمعه و تعطیلات رسمی رد می‌شوند). ستون‌هایی که امتیاز یا حضور دارند تغییر نمی‌کنند.</p></div>'
+}
+function wrap(name,k,getm){
+  var o=window[name];if(typeof o!=='function')return;
+  window[name]=function(){
+    var h=o.apply(this,arguments);if(typeof h!=='string')return h;
+    var mn=getm();if(!S.hm||!S.hm[mn])return h;
+    var i=h.indexOf('<div class="w"><table class="hwt">');
+    return i<0?h:h.slice(0,i)+ctrl(k,mn)+h.slice(i)
+  }
+}
+wrap('vhw','hw',function(){return cm});
+wrap('vat','at',function(){return am});
+function apply(k,val){
+  var mn=k==='hw'?cm:am,H=S.hm[mn];if(!H)return;
+  if(val!=null)H.fw=+val;
+  var n=lay(mn);
+  if(k==='hw')hd=-1;else ahd=-1;
+  mk('hm');
+  try{ss('✓ '+n+' ستون تاریخ‌گذاری شد')}catch(_){}
+  R()
+}
+document.addEventListener('change',function(e){var t=e.target;if(t&&t.id==='pfw'){e.stopImmediatePropagation();apply(t.getAttribute('data-fwk'),t.value)}},true);
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-fwa]');if(b){e.stopImmediatePropagation();e.preventDefault();apply(b.getAttribute('data-fwa'),null)}},true);
+})();
 </script></body></html>

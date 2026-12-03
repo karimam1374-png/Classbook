@@ -1,6 +1,6 @@
 /* Service Worker — اجرای کامل آفلاین (آکادمی ایران / ClassBook)
    با هر نسخهٔ جدید، عدد CACHE_VERSION را یکی بالا ببرید تا کش قدیمی پاک شود. */
-const CACHE_VERSION = 'classbook-v296-offline-1';
+const CACHE_VERSION = 'classbook-v297-offline-1';
 const CORE = [
   './',
   'index.html',
@@ -32,11 +32,10 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   const req = e.request;
-  if (req.method !== 'GET') return;                 // درخواست‌های POST (همگام‌سازی سرور) دست‌نخورده می‌مانند
+  if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;  // لینک‌های بیرونی (ایتا/بله) فقط آنلاین
+  if (url.origin !== self.location.origin) return;
 
-  // portal.json: اگر آنلاین بود تازه‌ترین نسخه، وگرنه نسخهٔ ذخیره‌شده
   if (url.pathname.endsWith('/portal.json')) {
     e.respondWith(
       fetch(req).then(r => {
@@ -48,7 +47,6 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // بقیه: اول کش (سریع و آفلاین)، در پس‌زمینه به‌روزرسانی
   e.respondWith(
     caches.match(req, { ignoreSearch: true }).then(hit => {
       const net = fetch(req).then(r => {
