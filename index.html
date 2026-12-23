@@ -1151,7 +1151,7 @@ function rmPosterRows(y,m){
 function rmPosterCap(y,m){
   const rows=rmPosterRows(y,m),I=inf(),lab=rmName(y,m);
   if(!rows.length)return '🏆 نفرات برتر '+lab;
-  const lines=['🏆 رتبه‌بندان ماهانه — '+lab+(I.school?' | '+I.school:''),'','تقدیر از تلاش، پشتکار و موفقیت',''];
+  const lines=['🏆 نفرات برتر لیگ آموزشی و تربیتی','کلاس استاد کریم تبار','📅 '+lab,'','تقدیر از تلاش، پشتکار و موفقیت',''];
   const md=['🥇','🥈','🥉','4️⃣','5️⃣'];
   rows.forEach((r,k)=>lines.push(md[k]+' رتبه '+fd(r.rk)+': '+r.n+(r.t!=null?' — تراز '+rp(r.t):'')));
   lines.push('');
@@ -1162,11 +1162,11 @@ function rmPosterCap(y,m){
 }
 /* پوستر دقیقاً از قالب گرافیکی آماده — فقط عکس دانش‌آموزان روی دایره‌ها جایگزین می‌شود */
 const RM_POSTER_SLOTS=[
-  {x:200,y:638,r:62},
-  {x:432,y:648,r:58},
-  {x:662,y:645,r:56},
-  {x:172,y:900,r:40},
-  {x:590,y:900,r:40}
+  {x:434,y:613,r:58},
+  {x:643,y:614,r:55},
+  {x:207,y:610,r:55},
+  {x:207,y:850,r:36},
+  {x:598,y:847,r:36}
 ];
 function rmLoadImg(src){
   return new Promise((resolve,reject)=>{
@@ -1223,7 +1223,7 @@ async function rmPosterBuild(y,m){
   if(!rows.length)throw new Error('empty');
   const I=inf(),lab=rmName(y,m);
   let tpl;
-  try{tpl=await rmLoadImg('poster-template-top5.jpg?v=307')}catch(e){
+  try{tpl=await rmLoadImg('poster-template-top5.jpg?v=310')}catch(e){
     try{tpl=await rmLoadImg('./poster-template-top5.jpg')}catch(e2){throw new Error('template')}
   }
   const cv=document.createElement('canvas');
@@ -1242,39 +1242,48 @@ async function rmPosterBuild(y,m){
       }catch(e){}
     }
   }
-  /* نام مدرسه روی هدر قالب */
-  if(I.school){
-    rmCoverText(ctx,I.school,cv.width/2,98,420,'700 22px Yekan,Tahoma,sans-serif','#0f172a','rgba(224,242,254,.92)');
-  }
+  /* عنوان اصلی به‌جای «رتبه‌بندان ماه» */
+  ctx.save();
+  ctx.fillStyle='rgba(224,242,254,.96)';
+  ctx.fillRect(60,100,cv.width-120,95);
+  ctx.fillStyle='#0f172a';
+  ctx.textAlign='center';
+  ctx.textBaseline='middle';
+  ctx.font='900 28px Yekan,Tahoma,sans-serif';
+  ctx.fillText('نفرات برتر لیگ آموزشی و تربیتی',cv.width/2,130,700);
+  ctx.font='800 24px Yekan,Tahoma,sans-serif';
+  ctx.fillStyle='#0f766e';
+  ctx.fillText('کلاس استاد کریم تبار',cv.width/2,168,700);
+  ctx.restore();
   /* ماه روی روبان طلایی */
-  rmCoverText(ctx,lab,cv.width/2,528,300,'900 26px Yekan,Tahoma,sans-serif','#7c2d12','#f5b301');
+  rmCoverText(ctx,lab,cv.width/2,505,280,'900 24px Yekan,Tahoma,sans-serif','#7c2d12','#f5b301');
   /* نام نفرات ۴ و ۵ روی کارت‌ها */
   if(rows[3]){
     ctx.save();
-    ctx.fillStyle='#ecfdf5';
-    ctx.fillRect(230,875,200,55);
+    ctx.fillStyle='#d1fae5';
+    ctx.fillRect(250,830,200,50);
     ctx.fillStyle='#0f172a';
-    ctx.font='800 16px Yekan,Tahoma,sans-serif';
+    ctx.font='800 15px Yekan,Tahoma,sans-serif';
     ctx.textAlign='right';
     ctx.textBaseline='middle';
-    ctx.fillText(rows[3].n,420,892,180);
+    ctx.fillText(rows[3].n,440,848,180);
     ctx.font='700 12px Yekan,Tahoma,sans-serif';
     ctx.fillStyle='#0f766e';
-    ctx.fillText('تراز '+rp(rows[3].t)+' · تبریک و آفرین!',420,912,180);
+    ctx.fillText('تراز '+rp(rows[3].t),440,868,180);
     ctx.restore();
   }
   if(rows[4]){
     ctx.save();
-    ctx.fillStyle='#fff7ed';
-    ctx.fillRect(620,875,200,55);
+    ctx.fillStyle='#fde68a';
+    ctx.fillRect(640,828,190,50);
     ctx.fillStyle='#0f172a';
-    ctx.font='800 16px Yekan,Tahoma,sans-serif';
+    ctx.font='800 15px Yekan,Tahoma,sans-serif';
     ctx.textAlign='right';
     ctx.textBaseline='middle';
-    ctx.fillText(rows[4].n,810,892,180);
+    ctx.fillText(rows[4].n,820,846,170);
     ctx.font='700 12px Yekan,Tahoma,sans-serif';
-    ctx.fillStyle='#c2410c';
-    ctx.fillText('تراز '+rp(rows[4].t)+' · تبریک و آفرین!',810,912,180);
+    ctx.fillStyle='#b45309';
+    ctx.fillText('تراز '+rp(rows[4].t),820,866,170);
     ctx.restore();
   }
   const blob=await new Promise(res=>cv.toBlob(res,'image/jpeg',0.95));
