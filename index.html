@@ -1018,13 +1018,13 @@ return h+`<div id="rkl">${rkList()}</div><button class="bt" data-a="rks">ارس�
 /* ===== رتبه‌بندی دانش‌آموزان ===== */
 const rf=(x,d)=>x==null?'—':fd(x.toFixed(d==null?1:d)).replace('.','٫'),
 rnBC=r=>r==1?'#f5b301':r==2?'#94a3b8':r==3?'#b45309':'#1e3a8a',
-rnW=()=>{const I=S.info||{},g=(k,d)=>{if(I[k]==null||String(I[k]).trim()==='')return d;const v=rkn(I[k]);return isFinite(v)&&v>=0?v:d};return{sp:1,sq:1,gp:1,gq:1,hy:1,hn:1,e1:g('rnwe1',5),e2:g('rnwe2',3.5),e3:g('rnwe3',2),e4:g('rnwe4',0),ap:g('rnwap',1),al:g('rnwap',1),aa:g('rnwaa',0),ae:g('rnwap',1)}},
+rnW=(y,m)=>{const I=S.info||{},key=(y!=null&&m!=null)?(String(y)+'/'+String(m)):null,MW=(key&&I.rnwm&&I.rnwm[key])||{},g=(k,d)=>{if(MW[k]!=null&&String(MW[k]).trim()!==''){const v=rkn(MW[k]);if(isFinite(v)&&v>=0)return v}if(I[k]==null||String(I[k]).trim()==='')return d;const v=rkn(I[k]);return isFinite(v)&&v>=0?v:d};return{sp:1,sq:1,gp:1,gq:1,hy:1,hn:1,e1:g('rnwe1',5),e2:g('rnwe2',3.5),e3:g('rnwe3',2),e4:g('rnwe4',0),ap:g('rnwap',1),al:g('rnwap',1),aa:g('rnwaa',0),ae:g('rnwap',1)}},
 rp=x=>x==null?'—':fd(String(Math.round(x*100)/100).replace('.','٫').replace('-','−')),
-rnSig=()=>{const w=rnW();if(!w.ae)delete w.ae;const r=rkpAll(),ks=Object.keys(r).filter(k=>r[k]&&r[k].s&&r[k].e).sort();return 'v8m|'+JSON.stringify(w)+(ks.length?'|p'+ks.map(k=>k+'='+r[k].s+'-'+r[k].e).join(','):'')},
+rnSig=(y,m)=>{const w=rnW(y,m);if(!w.ae)delete w.ae;const r=rkpAll(),pk=(y!=null&&m!=null)?(y+'/'+m):null,p=pk&&r[pk],ps=p&&p.s&&p.e?('|p'+p.s+'-'+p.e):'';return 'v9m|'+JSON.stringify(w)+ps},
 rnEp=(g,W)=>{const r=Math.round(g);return r<=1?W.e1:r==2?W.e2:r==3?W.e3:W.e4},
 rnSort=rows=>{const K=v=>v==null?-1e9:v,so=rows.slice().sort((a,b)=>K(b.t)-K(a.t)||K(b.ep)-K(a.ep)||K(b.hp)-K(a.hp)||b.gpt-a.gpt||a.i-b.i),T=r=>r.t==null?null:Math.round(r.t*100);so.forEach((r,k)=>r.rk=k?(T(r)!=null&&T(r)===T(so[k-1])?so[k-1].rk:so[k-1].rk+1):1);return so};
 /* تراز کل = مجموع امتیازهای ثبت‌شده تا تاریخ ub (Infinity = از ابتدا تا حالا) با ضریب‌های قابل‌تغییر rnW */
-function rnCalc(ub,lb){lb=lb||0;const mon=lb>0,tY=Math.floor(lb/10000),tM=Math.floor(lb/100)%100,Y0=tM>=7?tY:tY-1,yOf=m=>m>=7?Y0:Y0+1,W=rnW(),all=ub===Infinity,dn=x=>{const z=ln(x).split('/').map(Number);if(z.length>=3&&z[0])return z[0]*10000+z[1]*100+z[2];return mon&&z.length==2&&z[0]?yOf(z[0])*10000+z[0]*100+z[1]:0},hd=x=>{const z=md2(x);if(!z[0])return 0;return mon?yOf(z[0])*10000+z[0]*100+z[1]:(z[0]>=7?AY():AY()+1)*10000+z[0]*100+z[1]},inR=v=>v<=ub&&v>=lb,dc=CP().d;
+function rnCalc(ub,lb){lb=lb||0;const mon=lb>0,tY=Math.floor(lb/10000),tM=Math.floor(lb/100)%100,Y0=tM>=7?tY:tY-1,yOf=m=>m>=7?Y0:Y0+1,W=mon?rnW(tY,tM):rnW(),all=ub===Infinity,dn=x=>{const z=ln(x).split('/').map(Number);if(z.length>=3&&z[0])return z[0]*10000+z[1]*100+z[2];return mon&&z.length==2&&z[0]?yOf(z[0])*10000+z[0]*100+z[1]:0},hd=x=>{const z=md2(x);if(!z[0])return 0;return mon?yOf(z[0])*10000+z[0]*100+z[1]:(z[0]>=7?AY():AY()+1)*10000+z[0]*100+z[1]},inR=v=>v<=ub&&v>=lb,dc=CP().d;
  return S.st.map((s0,i)=>{let ep=0,en=0,hy=0,hn=0,ap=0,an=0,p=mon?0:(+(CP().leg.p[i])||0),q=mon?0:(+(CP().leg.m[i])||0);
   S.sub.forEach(U=>U.ex.forEach(x=>{if(!x||x.au||(mon&&!x.d)||(x.d&&!inR(dn(x.d))))return;const g=FB(U,x,i,'r');if(typeof g=='number'){ep+=rnEp(g,W);en++}}));
   S.mo.forEach(n=>{const H=S.hm[n];if(!H||!H.d)return;const v=H.v&&H.v[i],a=H.a&&H.a[i];H.d.forEach((x,j)=>{const hasD=String(x||'').trim();if(hasD?!inR(hd(x)):!all)return;
@@ -1066,7 +1066,7 @@ const rdPack=so=>{const a=S.st.map(()=>null);so.forEach((r,k)=>{a[r.i]=[r.rk,r.t
 rdRows=sn=>sn.r.map((a,i)=>({i,n:(sn.n&&sn.n[i])||(S.st[i]&&S.st[i].n)||'',rk:a?a[0]:null,t:a?a[1]:null,ep:a?a[2]:null,hp:a?a[3]:null,gp:a?a[4]:0,gq:a?a[5]:0,sp:a?a[6]:0,sq:a?a[7]:0,ap:a?a[8]:null,pos:a?a[9]:9999})).sort((x,y)=>x.pos-y.pos||x.i-y.i);
 /* گرفتن (و در صورت نیاز ساخت و ذخیره) رتبه‌های یک روز */
 function rdSnap(ds,force){const R0=RD(),T0=rgNf(tdy());if(rgNum(ds)>rgNum(T0))return{fut:true};
- let sn=R0[ds],made=false,stale=false;const live=ds===T0,SG=rnSig();if(sn&&sn.v!==SG){sn=null;stale=true}
+ let sn=R0[ds],made=false,stale=false;const live=ds===T0,q0=rmYM(ds),SG=rnSig(q0[0],q0[1]);if(sn&&sn.v!==SG){sn=null;stale=true}
  if(!sn||force||live){const nr=rdPack(rdCalc(ds)),nn=S.st.map(x=>x.n);
   if(!sn||JSON.stringify(sn.r)!==JSON.stringify(nr)||JSON.stringify(sn.n)!==JSON.stringify(nn)){const bf=!sn&&!live&&!force;sn={t:Date.now(),n:nn,r:nr,v:SG};if(bf)sn.b=stale?2:1;R0[ds]=sn;made=true}}
  if(made){const o=rdBusy;rdBusy=true;try{mk('st')}finally{rdBusy=o}}
@@ -1140,8 +1140,8 @@ function rdBox(){const V=rdView(),ds=V.ds,isT=ds===rgNf(tdy()),tm=V.sn?new Date(
 function rnList(){const V=rdView(),D={rows:V.rows},G={on:true,ok:V.ok,gm:V.gm};if(V.fut)return '';if(!D.rows.some(r=>r.t!=null))return '<div class="k2">تا پایان این روز هنوز داده‌ای برای رتبه‌بندی ثبت نشده است (نمره آزمون، تکالیف، مثبت و منفی یا حضور و غیاب).</div>';
 const mx=Math.max(1,...D.rows.filter(r=>r.t!=null).map(r=>r.t));
 return D.rows.map(r=>`<div class="k2"><div class="bar" style="margin-bottom:6px;align-items:center"><span style="flex:0 0 40px;height:40px;border-radius:50%;background:${rnBC(r.rk)};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">${fd(r.rk)}</span>${av(r.i,40)}<b style="flex:3;margin-inline-start:10px">${E(r.n)}</b><div style="flex:1;text-align:left;line-height:1.5"><b>${rp(r.t)}</b>${G.on&&G.ok?`<div style="font-size:12.5px">${rgB(G,r.i)}</div>`:''}</div></div><div style="height:6px;background:var(--l);border-radius:3px;overflow:hidden"><div style="height:100%;width:${r.t==null?0:Math.max(0,Math.min(100,r.t/mx*100))}%;background:${rnBC(r.rk<=3?r.rk:1)}"></div></div><div class="m" style="margin-top:6px">آزمون: <b>${rp(r.ep)}</b> | تکالیف (شاخص ${fd(gcSrc('hw')+1)}): <b>${rp(r.hp)}</b> | شایستگی عمومی: <b style="color:#15803d">＋${fd(r.gp)}</b> <b style="color:#b91c1c">－${fd(r.gq)}</b> | دروس: <b style="color:#15803d">＋${fd(r.sp)}</b> <b style="color:#b91c1c">－${fd(r.sq)}</b> | حضور: <b>${rp(r.ap)}</b></div></div>`).join('')}
-function vrn(){const W=rnW(),wi=(k,t,v)=>`<div class="bar"><span class="m" style="flex:3">${t}</span><input type="number" min="0" step="any" inputmode="decimal" data-in="${k}" value="${v}" style="flex:1"></div>`;
-return `<div style="text-align:center">${rnTr(84,'a')}<h3 style="margin:4px 0">رتبه‌بندی ماهانه‌ی دانش‌آموزان (از ۱ تا ${fd(S.st.length)})</h3><p class="m" style="margin:0 0 8px">بر اساس مجموع امتیازهای آزمون‌ها، تکالیف، مثبت و منفی‌ها و حضور در همان ماه؛ هر ماه از صفر شروع می‌شود و رتبه‌ی هر روز جداگانه ذخیره می‌شود</p></div><details class="k2"><summary><b>نحوه محاسبه و امتیازها (قابل تغییر)</b></summary><div class="m"><b>تراز ماه = مجموع امتیازهای ثبت‌شده از روز اول همان ماه تا آن روز.</b> هر عدد را می‌توانید تغییر دهید؛ با تغییر، رتبه‌ی همه‌ی روزها و ماه‌ها خودکار دوباره محاسبه می‌شود. آزمون بر اساس نمره‌ی اولیه (بدون اثر تکلیف) حساب می‌شود. در برابری امتیاز، رتبه یکسان است و ترتیب نمایش بر اساس امتیاز آزمون، سپس تکالیف است.</div><b style="display:block;margin-top:8px">📘 امتیازهای دروس</b><div class="m" style="margin:4px 0 6px">بدون ضریب: هر امتیاز مثبت ＋۱ و هر امتیاز منفی －۱.</div><b style="display:block;margin-top:8px">🌟 شایستگی‌های عمومی</b><div class="m" style="margin:4px 0 6px">بدون ضریب: هر امتیاز مثبت ＋۱ و هر امتیاز منفی －۱ (مثلاً ۵ امتیاز قهرمانی برای هر عضو تیم = ＋۵).</div><b style="display:block;margin-top:8px">✅ تکالیف روزانه</b><div class="m" style="margin:4px 0 6px">امتیاز تکالیف از شایستگی‌های عمومی، شاخص ${fd(gcSrc('hw')+1)} (${E(GCI[gcSrc('hw')].n)}) می‌آید: هر روز ✓ تکلیف ＋۱ و هر ✗ －۱، بدون ضریب.</div><b style="display:block;margin-top:8px">📝 هر آزمون</b>${wi('rnwe1','خیلی خوب',W.e1)}${wi('rnwe2','خوب',W.e2)}${wi('rnwe3','قابل قبول',W.e3)}${wi('rnwe4','نیاز به تلاش بیشتر',W.e4)}<b style="display:block;margin-top:8px">🙋 حضور روزانه</b>${wi('rnwap','هر روز حضور (حاضر، با تأخیر و غیبت موجه — هر سه یکسان)',W.ap)}${wi('rnwaa','هر روز غیبت غیرموجه (کم می‌شود؛ پیش‌فرض ۰ یعنی امتیازی نمی‌گیرد)',W.aa)}<button type="button" class="chip" style="margin-top:10px" data-a="rnreset">↩ بازگشت به مقدارهای پیش‌فرض</button></details>${rmBox()}${rdBox()}<div id="rnl">${rnList()}</div>`}
+function vrn(){const _ds=rdCur(),_ym=rmYM(_ds),W=rnW(_ym[0],_ym[1]),wi=(k,t,v)=>`<div class="bar"><span class="m" style="flex:3">${t}</span><input type="number" min="0" step="any" inputmode="decimal" data-in="${k}" data-rnwm="${_ym[0]}/${_ym[1]}" value="${v}" style="flex:1"></div>`;
+return `<div style="text-align:center">${rnTr(84,'a')}<h3 style="margin:4px 0">رتبه‌بندی ماهانه‌ی دانش‌آموزان (از ۱ تا ${fd(S.st.length)})</h3><p class="m" style="margin:0 0 8px">بر اساس مجموع امتیازهای آزمون‌ها، تکالیف، مثبت و منفی‌ها و حضور در همان ماه؛ هر ماه از صفر شروع می‌شود و رتبه‌ی هر روز جداگانه ذخیره می‌شود</p></div><details class="k2"><summary><b>نحوه محاسبه و امتیازها (قابل تغییر)</b></summary><div class="m"><b>تراز ماه = مجموع امتیازهای ثبت‌شده از روز اول همان ماه تا آن روز.</b> هر عدد را می‌توانید تغییر دهید؛ با تغییر، رتبه‌ی همه‌ی روزها و ماه‌ها خودکار دوباره محاسبه می‌شود. آزمون بر اساس نمره‌ی اولیه (بدون اثر تکلیف) حساب می‌شود. در برابری امتیاز، رتبه یکسان است و ترتیب نمایش بر اساس امتیاز آزمون، سپس تکالیف است.</div><b style="display:block;margin-top:8px">📘 امتیازهای دروس</b><div class="m" style="margin:4px 0 6px">بدون ضریب: هر امتیاز مثبت ＋۱ و هر امتیاز منفی －۱.</div><b style="display:block;margin-top:8px">🌟 شایستگی‌های عمومی</b><div class="m" style="margin:4px 0 6px">بدون ضریب: هر امتیاز مثبت ＋۱ و هر امتیاز منفی －۱ (مثلاً ۵ امتیاز قهرمانی برای هر عضو تیم = ＋۵).</div><b style="display:block;margin-top:8px">✅ تکالیف روزانه</b><div class="m" style="margin:4px 0 6px">امتیاز تکالیف از شایستگی‌های عمومی، شاخص ${fd(gcSrc('hw')+1)} (${E(GCI[gcSrc('hw')].n)}) می‌آید: هر روز ✓ تکلیف ＋۱ و هر ✗ －۱، بدون ضریب.</div><b style="display:block;margin-top:8px">📝 هر آزمون — فقط برای ماه ${E(rmName(_ym[0],_ym[1]))}</b><div class="m" style="margin:4px 0 6px;color:#0f766e">این امتیازها منحصر به همین ماه است؛ تغییرشان روی ماه‌های قبل یا بعد اثر نمی‌گذارد.</div>${wi('rnwe1','خیلی خوب',W.e1)}${wi('rnwe2','خوب',W.e2)}${wi('rnwe3','قابل قبول',W.e3)}${wi('rnwe4','نیاز به تلاش بیشتر',W.e4)}<b style="display:block;margin-top:8px">🙋 حضور روزانه — فقط برای ماه ${E(rmName(_ym[0],_ym[1]))}</b>${wi('rnwap','هر روز حضور (حاضر، با تأخیر و غیبت موجه — هر سه یکسان)',W.ap)}${wi('rnwaa','هر روز غیبت غیرموجه (کم می‌شود؛ پیش‌فرض ۰ یعنی امتیازی نمی‌گیرد)',W.aa)}<button type="button" class="chip" style="margin-top:10px" data-a="rnreset">↩ بازگشت به مقدارهای پیش‌فرض این ماه</button></details>${rmBox()}${rdBox()}<div id="rnl">${rnList()}</div>`}
 
 /* ===== پوستر تصویری نفرات برتر ماه (گزارش تصویری سوابق ماهانه) ===== */
 function rmPosterRows(y,m){
@@ -1162,79 +1162,112 @@ function rmPosterCap(y,m){
 function rmPosterCard(y,m){
   const I=inf(),rows=rmPosterRows(y,m),lab=rmName(y,m);
   const medals=['🥇','🥈','🥉','4️⃣','5️⃣'];
-  const podiumColors=['#f5b301','#94a3b8','#b45309','#0f766e','#1e40af'];
-  const podiumH=[150,120,100,80,70];
+  const metal=['#FFD700','#C0C0C0','#CD7F32','#0d9488','#2563eb'];
+  const metalDark=['#b45309','#64748b','#9a3412','#115e59','#1e40af'];
   if(!rows.length){
     return rcPage(rcCss('#0b1f4d','#f5b301','#fff8e1','#fde68a'),720,
       rcHead(I,'نفرات برتر ماه',lab,[])+`<div class="lg" style="padding:40px;text-align:center">در این ماه هنوز امتیازی ثبت نشده است.</div>`+rcFoot(I));
   }
-  // Champion style layout: big header, podium top3, then 4-5 cards
-  const top3=rows.slice(0,3);
-  const rest=rows.slice(3);
-  const ph=i=>{const st=S.st[i];return st&&st.ph?`<img alt="" src="${st.ph}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:`<div style="width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,#e2e8f0,#cbd5e1);display:flex;align-items:center;justify-content:center;font-size:28px;color:#64748b">👤</div>`};
-  const avatar=(i,sz,ring)=>`<div style="width:${sz}px;height:${sz}px;border-radius:50%;overflow:hidden;margin:0 auto 8px;box-shadow:0 0 0 4px ${ring},0 8px 24px rgba(0,0,0,.25)">${ph(i)}</div>`;
-  // podium order visual: 2,1,3
-  const podOrder=[1,0,2];
-  const pod=top3.length?`<div style="direction:ltr;display:flex;justify-content:center;align-items:flex-end;gap:12px;padding:20px 28px 0;min-height:280px">${podOrder.map(k=>{
+  const ph=i=>{const st=S.st[i];return st&&st.ph?`<img alt="" src="${st.ph}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:`<div style="width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,#1e293b,#334155);display:flex;align-items:center;justify-content:center;font-size:32px">👤</div>`};
+  const ring=(i,sz,c1,c2)=>`<div style="width:${sz}px;height:${sz}px;margin:0 auto 10px;position:relative">
+    <div style="position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 180deg,${c1},${c2},${c1});opacity:.95"></div>
+    <div style="position:absolute;inset:-2px;border-radius:50%;background:#0b1220"></div>
+    <div style="position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.45)">${ph(i)}</div>
+  </div>`;
+
+  const top3=rows.slice(0,3),rest=rows.slice(3);
+  const order=[1,0,2];
+  const heights=[168,210,148];
+  const sizes=[78,100,72];
+  const pod=top3.length?`<div style="direction:ltr;display:flex;justify-content:center;align-items:flex-end;gap:14px;padding:28px 24px 0;min-height:320px">${order.map(k=>{
     const r=top3[k];if(!r)return'';
     const is1=k===0;
-    return `<div style="flex:1;max-width:220px;text-align:center;direction:rtl">
-      ${avatar(r.i,is1?92:72,podiumColors[k])}
-      <div style="font-weight:800;font-size:${is1?18:15}px;color:#0b1f4d;line-height:1.4;margin-bottom:2px">${E(r.n)}</div>
-      <div style="font-size:13px;color:#64748b;margin-bottom:6px">تراز <b style="color:#b45309">${rp(r.t)}</b></div>
-      <div style="height:${podiumH[k]}px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,${podiumH[k]?podiumColors[k]:'#ccc'},${podiumColors[k]}99);color:#fff;font-weight:900;font-size:${is1?52:40}px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 -4px 20px rgba(0,0,0,.15)">
-        <span style="font-size:22px;line-height:1">${medals[k]}</span>
-        <span>${fd(r.rk)}</span>
+    return `<div style="flex:1;max-width:230px;text-align:center;direction:rtl;position:relative">
+      ${is1?`<div style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:34px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))">👑</div>`:''}
+      ${ring(r.i,sizes[k],metal[k],metalDark[k])}
+      <div style="font-weight:900;font-size:${is1?19:15}px;color:#fff;line-height:1.35;text-shadow:0 2px 8px rgba(0,0,0,.5);margin-bottom:2px">${E(r.n)}</div>
+      <div style="font-size:12px;color:#fde68a;margin-bottom:8px;font-weight:700">تراز ${rp(r.t)}</div>
+      <div style="height:${heights[k]}px;border-radius:18px 18px 0 0;background:
+        linear-gradient(180deg,${metal[k]} 0%,${metalDark[k]} 55%,#0b1220 100%);
+        color:#fff;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;
+        box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 -8px 30px rgba(0,0,0,.35);
+        border:1px solid rgba(255,255,255,.2);border-bottom:0;position:relative;overflow:hidden">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 40%,rgba(0,0,0,.15));pointer-events:none"></div>
+        <span style="font-size:${is1?28:22}px;line-height:1;position:relative">${medals[k]}</span>
+        <span style="font-size:${is1?56:42}px;line-height:1;position:relative;letter-spacing:-1px">${fd(r.rk)}</span>
+        <span style="font-size:11px;opacity:.85;position:relative;margin-top:4px">رتبه</span>
       </div>
     </div>`;
   }).join('')}</div>
-  <div style="height:10px;margin:0 24px;background:linear-gradient(90deg,#0b1f4d,#1e3a8a,#0b1f4d);border-radius:0 0 8px 8px;box-shadow:0 6px 16px rgba(11,31,77,.35)"></div>`:'';
+  <div style="height:14px;margin:0 20px;background:linear-gradient(90deg,#1e293b,#f5b301,#1e293b);border-radius:0 0 10px 10px;box-shadow:0 10px 28px rgba(0,0,0,.4)"></div>`:'';
 
-  const restHtml=rest.length?`<div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding:20px 24px 8px">${rest.map((r,i)=>{
+  const restHtml=rest.length?`<div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:22px 20px 6px">${rest.map((r,i)=>{
     const k=i+3;
-    return `<div style="width:160px;text-align:center;background:linear-gradient(165deg,#fff,#f8fafc);border:1px solid #e2e8f0;border-radius:16px;padding:14px 10px;box-shadow:0 4px 14px rgba(0,0,0,.08)">
-      ${avatar(r.i,64,podiumColors[k])}
-      <div style="font-weight:800;font-size:14px;color:#0b1f4d">${E(r.n)}</div>
-      <div style="font-size:12px;color:#64748b;margin:4px 0">رتبه ${fd(r.rk)} · تراز <b style="color:#0f766e">${rp(r.t)}</b></div>
-      <div style="font-size:20px">${medals[k]}</div>
+    return `<div style="width:170px;text-align:center;background:linear-gradient(165deg,#0f172a,#1e293b);border:1px solid rgba(253,230,138,.35);border-radius:20px;padding:16px 12px;box-shadow:0 10px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)">
+      ${ring(r.i,68,metal[k],metalDark[k])}
+      <div style="font-weight:800;font-size:14px;color:#fff">${E(r.n)}</div>
+      <div style="font-size:12px;color:#fde68a;margin:6px 0 4px">رتبه ${fd(r.rk)} · تراز <b>${rp(r.t)}</b></div>
+      <div style="font-size:22px">${medals[k]}</div>
     </div>`;
   }).join('')}</div>`:'';
 
-  const detail=rows.map((r,k)=>`<tr style="background:${k%2?'#fffbeb':'#fff'}">
-    <td style="text-align:center;font-size:20px">${medals[k]}</td>
-    <td style="text-align:center"><b style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:${podiumColors[k]};color:#fff">${fd(r.rk)}</b></td>
-    <td class="nm">${av(r.i,36)}<b>${E(r.n)}</b></td>
-    <td style="text-align:center"><b style="color:#b45309;font-size:17px">${rp(r.t)}</b></td>
-    <td style="text-align:center">${rp(r.ep)}</td>
-    <td style="text-align:center">${rp(r.hp)}</td>
-    <td style="text-align:center">${rp(r.ap)}</td>
+  const detail=rows.map((r,k)=>`<tr>
+    <td style="text-align:center;font-size:22px;padding:12px 6px">${medals[k]}</td>
+    <td style="text-align:center"><span style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,${metal[k]},${metalDark[k]});color:#0b1220;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.25)">${fd(r.rk)}</span></td>
+    <td style="text-align:right;padding:10px 8px">${av(r.i,38)}<b style="color:#0f172a">${E(r.n)}</b></td>
+    <td style="text-align:center"><b style="color:#b45309;font-size:18px">${rp(r.t)}</b></td>
+    <td style="text-align:center;color:#334155">${rp(r.ep)}</td>
+    <td style="text-align:center;color:#334155">${rp(r.hp)}</td>
+    <td style="text-align:center;color:#334155">${rp(r.ap)}</td>
   </tr>`).join('');
 
-  const css=rcCss('#0b1f4d','#f5b301','#fff8e1','#fde68a')+`
-    .champ-bg{background:radial-gradient(ellipse at 50% 0%,#1e3a8a 0%,#0b1f4d 55%,#07122e 100%);color:#fff;padding:28px 20px 12px;text-align:center;position:relative;overflow:hidden}
-    .champ-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(245,179,1,.18),transparent 40%),radial-gradient(circle at 80% 20%,rgba(45,212,191,.12),transparent 35%);pointer-events:none}
-    .champ-bg h1{margin:8px 0 4px;font-size:28px;font-weight:800;letter-spacing:.3px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
-    .champ-bg h2{margin:0;font-size:18px;font-weight:600;color:#fde68a}
-    .champ-stars{font-size:22px;letter-spacing:8px;opacity:.9;margin-bottom:4px}
-    table.rn5{width:100%;border-collapse:collapse;margin:8px 0}
-    table.rn5 th{background:#0b1f4d;color:#fde68a;padding:10px 6px;font-size:13px}
-    table.rn5 td{padding:10px 6px;border-bottom:1px solid #fde68a44;font-size:14px}
-    table.rn5 .nm{text-align:right}
+  const css=`*{box-sizing:border-box}body{margin:0;background:#0b1220;font-family:Yekan,Vazirmatn,Tahoma,system-ui,sans-serif;color:#e2e8f0;line-height:1.7}
+  .pg{margin:0 auto;background:linear-gradient(180deg,#0b1220 0%,#111827 40%,#0f172a 100%);overflow:hidden}
+  .hero{position:relative;padding:32px 20px 18px;text-align:center;background:
+    radial-gradient(ellipse at 50% -10%,rgba(245,179,1,.35),transparent 55%),
+    radial-gradient(ellipse at 10% 40%,rgba(13,148,136,.2),transparent 40%),
+    radial-gradient(ellipse at 90% 30%,rgba(37,99,235,.18),transparent 40%),
+    linear-gradient(160deg,#0b1f4d 0%,#0b1220 60%,#020617 100%);
+    overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background-image:
+    linear-gradient(rgba(253,230,138,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(253,230,138,.06) 1px,transparent 1px);
+    background-size:28px 28px;opacity:.5;pointer-events:none}
+  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#f5b301,transparent)}
+  .badge{display:inline-block;background:linear-gradient(135deg,rgba(245,179,1,.25),rgba(245,179,1,.08));border:1px solid rgba(245,179,1,.55);color:#fde68a;border-radius:999px;padding:5px 18px;font-size:13px;font-weight:700;letter-spacing:.3px;margin-top:10px;box-shadow:0 0 24px rgba(245,179,1,.2)}
+  .hero h1{margin:10px 0 4px;font-size:30px;font-weight:900;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.5)}
+  .hero h2{margin:0;font-size:18px;font-weight:700;color:#fbbf24}
+  .stars{font-size:20px;letter-spacing:10px;color:#fde68a;opacity:.9;margin-bottom:6px}
+  .sub{font-size:13px;color:#94a3b8;position:relative}
+  .sec{padding:8px 18px 6px}
+  .sec h3{margin:14px 0 10px;font-size:15px;color:#fde68a;display:flex;align-items:center;gap:8px}
+  .sec h3::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(#f5b301,#b45309)}
+  table.rn5{width:100%;border-collapse:collapse;background:rgba(255,255,255,.96);border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+  table.rn5 th{background:linear-gradient(135deg,#0b1f4d,#1e3a8a);color:#fde68a;padding:12px 6px;font-size:12px;font-weight:700}
+  table.rn5 td{padding:10px 6px;border-bottom:1px solid #f1f5f9;font-size:13px;color:#0f172a}
+  table.rn5 tr:last-child td{border-bottom:0}
+  table.rn5 tr:nth-child(even) td{background:#fffbeb}
+  .foot{padding:16px 20px 22px;text-align:center;color:#64748b;font-size:11px}
+  .orn{height:6px;background:linear-gradient(90deg,#b45309,#f5b301,#fde68a,#f5b301,#b45309);opacity:.9}
   `;
-  const body=`<div class="champ-bg">
-    <div class="champ-stars">✦ ★ ✦</div>
-    <div style="font-size:13px;opacity:.85">${I.school?E(I.school):'آکادمی ایران'}${I.teacher?' — '+E(I.teacher):''}</div>
-    <h1>🏆 نفرات برتر ماه</h1>
+  const body=`<div class="orn"></div>
+  <div class="hero">
+    <div class="stars">✦ ★ ✦ ★ ✦</div>
+    <div class="sub">${I.school?E(I.school):'آکادمی ایران'}${I.teacher?' — استاد '+E(I.teacher):''}</div>
+    <h1>🏆 تالار افتخار ماه</h1>
     <h2>${E(lab)}</h2>
-    <div style="margin-top:10px;display:inline-block;background:rgba(245,179,1,.2);border:1px solid rgba(245,179,1,.5);border-radius:999px;padding:4px 18px;font-size:13px;color:#fde68a">پنج رتبهٔ اول کلاس</div>
+    <div class="badge">پنج قهرمان برتر کلاس</div>
   </div>
   ${pod}
   ${restHtml}
-  <div style="padding:8px 20px 4px"><h3 style="margin:12px 0 8px;color:#0b1f4d;font-size:16px">📊 جزئیات امتیازها</h3>
-  <table class="rn5"><tr><th></th><th>رتبه</th><th>نام</th><th>تراز کل</th><th>آزمون</th><th>تکالیف</th><th>حضور</th></tr>${detail}</table></div>
-  <div class="lg" style="padding:12px 20px 20px;color:#64748b;font-size:12px;text-align:center">امتیازها و رتبه‌ها فقط بر اساس ثبت‌های همین ماه محاسبه شده‌اند · ${E(new Date().toLocaleDateString('fa-IR'))}</div>`+rcFoot(I);
+  <div class="sec">
+    <h3>جزئیات امتیازها</h3>
+    <table class="rn5"><tr><th></th><th>رتبه</th><th>نام</th><th>تراز کل</th><th>آزمون</th><th>تکالیف</th><th>حضور</th></tr>${detail}</table>
+  </div>
+  <div class="foot">امتیازها و رتبه‌ها فقط بر اساس ثبت‌های همین ماه محاسبه شده‌اند · ${E(new Date().toLocaleDateString('fa-IR'))}<br>آکادمی ایران — دفتر مدیریت کلاسی</div>
+  <div class="orn"></div>`;
 
-  return rcPage(css,760,body);
+  return `<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>${fontCss()}${css}</style></head><body><div class="pg" style="width:760px">${body}</div></body></html>`;
 }
 async function rmPosterSend(y,m){
   const rows=rmPosterRows(y,m);
@@ -1711,7 +1744,7 @@ else if(d.a&&d.a.slice(0,4)=='rkp:'){tab='rp';rsub='p';rs=+d.a.slice(4);q='';scr
 else if(d.a&&d.a.slice(0,3)=='bz:'){bulkMake(d.a.slice(3));return}
 else if(d.am){amode=d.am}
 else if(d.at){const[i,j]=d.at.split(',').map(Number),H=S.hm[am],x=H.a[i][j];H.a[i][j]=LPREV?(x==null?3:x===3?2:x===2?0:x===0?1:null):(x==null?1:x===1?0:x===0?2:x===2?3:null);mk('hm')}
-else if(d.a&&d.a.slice(0,4)=='bgs:'){const bi=+d.a.slice(4),bin=document.querySelector('input[data-cf="'+bi+'"],input[data-ptti="'+bi+'"]'),be=CE(cpd||tdy(),false),bt=String(bin?bin.value:(tab=='pt'&&ptk>=0?(ptTs[bi]||''):((be&&be.f&&be.f[bi])||''))).trim();if(!bt){alert(ptk>=0&&tab=='pt'?'کادر «موضوع» این دانش‌آموز خالی است.':'کادر «بازخورد توصیفی» این دانش‌آموز خالی است. ابتدا مورد انضباطی را در آن بنویسید.');return}baleGo('cp',bt);return} else if(d.a&&d.a.slice(0,3)=='bg:'){baleGo(d.a.slice(3));return} else if(d.a&&d.a.slice(0,3)=='bp:'){baleOpen(d.a.slice(3));return} else if(d.a=='brg'){goToday();tab='at';amode='r';scrollTo(0,0)} else if(d.a&&d.a.slice(0,4)=='rmo:'){const q=d.a.slice(4).split('/').map(Number),tn=rgNum(rgNf(tdy()));rnd=(q[0]==Math.floor(tn/10000)&&q[1]==Math.floor(tn/100)%100)?'':rqLast(q[0],q[1])} else if(d.a&&d.a.slice(0,4)=='rmp:'){const q=d.a.slice(4).split('/').map(Number);rmPosterSend(q[0],q[1]);return} else if(d.a&&d.a.slice(0,4)=='rpr:'){const q=d.a.slice(4).split('/').map(Number),o=Object.assign({},(S.info&&S.info.rkp)||{});delete o[q[0]+'/'+q[1]];S.info=S.info||{};S.info.rkp=o;rkMC=null;mk('st')} else if(d.a=='rdp'){rnd=rdAdd(rdCur(),-1)} else if(d.a=='rdn'){rnd=rdAdd(rdCur(),1)} else if(d.a=='rdt'){rnd=''} else if(d.a=='rdr'){rdSnap(rdCur(),true)} else if(d.a=='rnreset'){if(confirm('همه‌ی امتیازهای رتبه‌بندی به مقدارهای پیش‌فرض برگردد؟')){S.info=S.info||{};['sp','sq','gp','gq','hy','hn','e1','e2','e3','e4','ap','al','aa','ae'].forEach(k=>{S.info['rnw'+k]=''});mk('st');R()}} else if(d.a=='brm'){S.info=S.info||{};S.info.brm=S.info.brm==='0'?'':'0';mk('st')}
+else if(d.a&&d.a.slice(0,4)=='bgs:'){const bi=+d.a.slice(4),bin=document.querySelector('input[data-cf="'+bi+'"],input[data-ptti="'+bi+'"]'),be=CE(cpd||tdy(),false),bt=String(bin?bin.value:(tab=='pt'&&ptk>=0?(ptTs[bi]||''):((be&&be.f&&be.f[bi])||''))).trim();if(!bt){alert(ptk>=0&&tab=='pt'?'کادر «موضوع» این دانش‌آموز خالی است.':'کادر «بازخورد توصیفی» این دانش‌آموز خالی است. ابتدا مورد انضباطی را در آن بنویسید.');return}baleGo('cp',bt);return} else if(d.a&&d.a.slice(0,3)=='bg:'){baleGo(d.a.slice(3));return} else if(d.a&&d.a.slice(0,3)=='bp:'){baleOpen(d.a.slice(3));return} else if(d.a=='brg'){goToday();tab='at';amode='r';scrollTo(0,0)} else if(d.a&&d.a.slice(0,4)=='rmo:'){const q=d.a.slice(4).split('/').map(Number),tn=rgNum(rgNf(tdy()));rnd=(q[0]==Math.floor(tn/10000)&&q[1]==Math.floor(tn/100)%100)?'':rqLast(q[0],q[1])} else if(d.a&&d.a.slice(0,4)=='rmp:'){const q=d.a.slice(4).split('/').map(Number);rmPosterSend(q[0],q[1]);return} else if(d.a&&d.a.slice(0,4)=='rpr:'){const q=d.a.slice(4).split('/').map(Number),o=Object.assign({},(S.info&&S.info.rkp)||{});delete o[q[0]+'/'+q[1]];S.info=S.info||{};S.info.rkp=o;rkMC=null;mk('st')} else if(d.a=='rdp'){rnd=rdAdd(rdCur(),-1)} else if(d.a=='rdn'){rnd=rdAdd(rdCur(),1)} else if(d.a=='rdt'){rnd=''} else if(d.a=='rdr'){rdSnap(rdCur(),true)} else if(d.a=='rnreset'){if(confirm('امتیازهای رتبه‌بندیِ ماه انتخاب‌شده به مقدارهای پیش‌فرض برگردد؟')){S.info=S.info||{};const _q=rmYM(rdCur()),_k=_q[0]+'/'+_q[1];S.info.rnwm=S.info.rnwm||{};S.info.rnwm[_k]={};['sp','sq','gp','gq','hy','hn','e1','e2','e3','e4','ap','al','aa','ae'].forEach(k=>{S.info['rnw'+k]=''});mk('st');R()}} else if(d.a=='brm'){S.info=S.info||{};S.info.brm=S.info.brm==='0'?'':'0';mk('st')}
 else if(d.a=='aall'){const H=S.hm[am],j=ahd,idx=[],k=am+'|'+j;S.st.forEach((_,i)=>{if(H.a[i][j]==null)idx.push(i)});if(!idx.length)abm='همه خانه‌های روز '+(j+1)+' قبلاً پر شده‌اند.';else{idx.forEach(i=>H.a[i][j]=1);abulk[k]=(abulk[k]||[]).concat(idx);mk('hm');abm='✓ برای '+idx.length+' نفر حاضر ثبت شد. غایب‌ها و تأخیرها را دستی بزنید.'}scj=j}
 else if(d.a=='aclr'){const H=S.hm[am],j=ahd,k=am+'|'+j,old=S.st.map((_,i)=>H.a[i][j]),n=old.filter(x=>x!=null).length,other=old.filter(x=>x!=null&&x!==1).length;if(!n)abm='ستون روز '+(j+1)+' از قبل خالی است.';else{if(other&&!confirm('در ستون این روز '+other+' مورد غایب، تأخیر یا غیبت موجه هم ثبت شده است. همه‌ی خانه‌های این روز پاک شود؟'))return;aclr[k]=old;S.st.forEach((_,i)=>H.a[i][j]=null);delete abulk[k];mk('hm');abm='✓ ستون روز '+(j+1)+' پاک شد. اگر اشتباه بود «بازگردانی ستون» را بزنید.'}scj=j}
 else if(d.a=='aclu'){const H=S.hm[am],j=ahd,k=am+'|'+j;if(aclr[k]){aclr[k].forEach((v,i)=>{if(H.a[i])H.a[i][j]=v});delete aclr[k];mk('hm');abm='✓ ستون بازگردانی شد.'}scj=j}
@@ -1766,7 +1799,7 @@ try{localStorage.setItem(K2+'_bak',JSON.stringify(S))}catch(e){}S=n;cpU=[];mig()
 if(t.id=='pwm'){wm=t.value;wg=-1}else if(t.id=='pwg'){wg=+t.value}else if(t.id=='pm'){cm=t.value;hd=-1}else if(t.id=='pd'){hd=+t.value;scj=hd}else if(t.id=='pas'){asb=+t.value;aex=-1}else if(t.id=='pae')aex=+t.value;else if(t.id=='pdn')dsi=+t.value;else if(t.id=='pcs')csi=+t.value;else if(t.id=='ptk')ptk=+t.value;else if(t.id=='aut'){localStorage.setItem('cb2auto',t.checked?'1':'0')}else if(t.id=='pam'){am=t.value;ahd=-1}else if(t.id=='pad'){ahd=+t.value;scj=ahd}else if(d.gm){const[ty,bi,ro]=d.gm.split(','),bx=G()[ty][+bi];bx.m[+ro]=+t.value;if(+t.value<0&&bx.l==+ro)bx.l=-1;mk('st')}else if(d.gcn!=null){gcRename(+d.gcn,t.value)}else if(d.gcm!=null){gcSetSrc(d.gcm,t.value)}else if(d.nm!=null){const v=t.value.trim();if(v){S.st[+d.nm].n=v;mk('st')}}else if(t.id=='ptgi'){ptGi=t.value;ptcMan=0;if(ptGT())ptc=ptGT()}else if(t.id=='ptgx'){const pv=ptGT();ptGX=t.value;const nv=ptGT();ptc=nv;ptcMan=0;const e=CE(cpd||ptd||tdy(),false);if(e&&e.f&&pv&&pv!=nv){e.f=e.f.map(f=>String(f||'').trim()==pv?nv:f);mk('st')}}else if(t.id=='xall'){xallv=t.value}else if(t.id=='gci'){const U=S.sub[cs];let x=X();const sc=e=>e.s&&e.s.some(v=>v!=null);if(t.value===''){if(!sc(x)){delete x.ind;delete x.si;x.t=''}}else{const n=+t.value;if(x.ind!==n){if(sc(x)){const d=x.d,j=gcFree(U);ce=j;x=U.ex[j];x.d=d}delete x.si;x.ind=n}}mk('s'+cs)}else if(t.id=='ps'){cs=+t.value;ce=isGC(S.sub[cs])?gcPick(S.sub[cs]):0}else if(t.id=='ppt'){psi=+t.value}else if(t.id=='pe')ce=+t.value;else if(t.id=='pr')rs=+t.value;else if(t.id=='pw'){const x=X();if(t.value)x.w=t.value;else delete x.w;mk('s'+cs)}else if(t.id=='fx')fix=t.checked;else if(t.id=='pl'){lsub=+t.value;lex=-1}else if(t.id=='plx')lex=+t.value;else if(t.id=='so')lso=t.checked;if(t.matches&&t.matches('textarea,input:not([type=checkbox]):not([type=file])')){clearTimeout(rt);rt=setTimeout(R,350)}else R()});
 document.addEventListener('input',e=>{const t=e.target,d=t.dataset;
 if(t.id=='q'){q=t.value;const k=S.st.findIndex(p=>nz(p.n).includes(nz(q)));if(q&&k>=0)rs=k;R()}
-else if(t.id&&t.id.indexOf('su-')==0){SU[t.id]=t.value}else if(d.in){S.info=Object.assign(inf(),S.info||{});S.info[d.in]=t.value;mk('st');if(/^gc(nw|t[123])$/.test(d.in)){try{gcSync()}catch(_){}}if(/^rnw/.test(d.in)){const l=document.getElementById('rnl');if(l)l.innerHTML=rnList()}if(/^rk/.test(d.in)){const l=document.getElementById('rkl');if(l)l.innerHTML=rkList();const b=document.querySelector('[data-rs="r"]');if(b){const n=risk().length;b.textContent='نیازمند توجه'+(S.st.length&&n?' ('+fd(n)+')':'')}}}else if(d.cf!=null){const ck=(cpd||'')+'|'+d.cf;if(ck!=cpLk||Date.now()-cpLc>4000)cpSnap();cpLk=ck;cpLc=Date.now();const e=CE(cpd||(cpd=tdy()),true);e.f[+d.cf]=t.value;ptMan[(cpd||ptd)+'|'+d.cf]=1;mk('st')}else if(d.ad!=null){if(t.value.trim()&&thf(t.value)){alert('پنج‌شنبه و جمعه روز کاری نیست و برایشان تاریخ ثبت نمی‌شود.');t.value='';S.hm[am].d[+d.ad]=''}else S.hm[am].d[+d.ad]=t.value;mk('hm')}else if(d.xn!=null){const x=X();x.nt=x.nt||[];x.nt[+d.xn]=t.value;mk('s'+cs)}else if(t.id=='dnt'){const U=S.sub[cs];U.dn=U.dn||[];U.dn[dsi]=t.value;mk('s'+cs);const c=document.getElementById('dnc');if(c)c.textContent=t.value.length}else if(t.id=='xd'){const x=X();x.d=t.value;mk('s'+cs)}else if(t.id=='xt'){X().t=t.value;mk('s'+cs)}
+else if(t.id&&t.id.indexOf('su-')==0){SU[t.id]=t.value}else if(d.in){S.info=Object.assign(inf(),S.info||{});if(/^rnw/.test(d.in)&&d.rnwm){S.info.rnwm=S.info.rnwm||{};const mk0=d.rnwm;S.info.rnwm[mk0]=Object.assign({},S.info.rnwm[mk0]||{});S.info.rnwm[mk0][d.in]=t.value}else{S.info[d.in]=t.value}mk('st');if(/^gc(nw|t[123])$/.test(d.in)){try{gcSync()}catch(_){}}if(/^rnw/.test(d.in)){const l=document.getElementById('rnl');if(l)l.innerHTML=rnList()}if(/^rk/.test(d.in)){const l=document.getElementById('rkl');if(l)l.innerHTML=rkList();const b=document.querySelector('[data-rs="r"]');if(b){const n=risk().length;b.textContent='نیازمند توجه'+(S.st.length&&n?' ('+fd(n)+')':'')}}}else if(d.cf!=null){const ck=(cpd||'')+'|'+d.cf;if(ck!=cpLk||Date.now()-cpLc>4000)cpSnap();cpLk=ck;cpLc=Date.now();const e=CE(cpd||(cpd=tdy()),true);e.f[+d.cf]=t.value;ptMan[(cpd||ptd)+'|'+d.cf]=1;mk('st')}else if(d.ad!=null){if(t.value.trim()&&thf(t.value)){alert('پنج‌شنبه و جمعه روز کاری نیست و برایشان تاریخ ثبت نمی‌شود.');t.value='';S.hm[am].d[+d.ad]=''}else S.hm[am].d[+d.ad]=t.value;mk('hm')}else if(d.xn!=null){const x=X();x.nt=x.nt||[];x.nt[+d.xn]=t.value;mk('s'+cs)}else if(t.id=='dnt'){const U=S.sub[cs];U.dn=U.dn||[];U.dn[dsi]=t.value;mk('s'+cs);const c=document.getElementById('dnc');if(c)c.textContent=t.value.length}else if(t.id=='xd'){const x=X();x.d=t.value;mk('s'+cs)}else if(t.id=='xt'){X().t=t.value;mk('s'+cs)}
 else if(d.d!=null){if(t.value.trim()&&thf(t.value)){alert('پنج‌شنبه و جمعه روز کاری نیست و برایشان تاریخ ثبت نمی‌شود.');t.value='';S.hm[cm].d[+d.d]=''}else S.hm[cm].d[+d.d]=t.value;mk('hm')}else if(d.g){const[i,k]=d.g.split(',');S.st[+i][k]=t.value;mk('st')}else if(d.nm!=null){if(t.value.trim()){S.st[+d.nm].n=t.value;mk('st')}}});
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!had)return;try{if(sessionStorage.getItem('cbrl')==='1')return;sessionStorage.setItem('cbrl','1')}catch(e){}try{mkW()}catch(e){}location.reload()});navigator.serviceWorker.register('sw.js').then(r=>{try{r.update()}catch(e){}}).catch(()=>{})}
