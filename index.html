@@ -1162,112 +1162,106 @@ function rmPosterCap(y,m){
 function rmPosterCard(y,m){
   const I=inf(),rows=rmPosterRows(y,m),lab=rmName(y,m);
   const medals=['🥇','🥈','🥉','4️⃣','5️⃣'];
-  const metal=['#FFD700','#C0C0C0','#CD7F32','#0d9488','#2563eb'];
-  const metalDark=['#b45309','#64748b','#9a3412','#115e59','#1e40af'];
   if(!rows.length){
-    return rcPage(rcCss('#0b1f4d','#f5b301','#fff8e1','#fde68a'),720,
-      rcHead(I,'نفرات برتر ماه',lab,[])+`<div class="lg" style="padding:40px;text-align:center">در این ماه هنوز امتیازی ثبت نشده است.</div>`+rcFoot(I));
+    return `<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>${fontCss()}body{margin:0;font-family:Yekan,Vazirmatn,Tahoma,sans-serif;background:#e0f2fe;color:#0f172a;text-align:center;padding:40px}</style></head><body><h2>نفرات برتر ماه</h2><p>در این ماه هنوز امتیازی ثبت نشده است.</p></body></html>`;
   }
-  const ph=i=>{const st=S.st[i];return st&&st.ph?`<img alt="" src="${st.ph}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:`<div style="width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,#1e293b,#334155);display:flex;align-items:center;justify-content:center;font-size:32px">👤</div>`};
-  const ring=(i,sz,c1,c2)=>`<div style="width:${sz}px;height:${sz}px;margin:0 auto 10px;position:relative">
-    <div style="position:absolute;inset:-6px;border-radius:50%;background:conic-gradient(from 180deg,${c1},${c2},${c1});opacity:.95"></div>
-    <div style="position:absolute;inset:-2px;border-radius:50%;background:#0b1220"></div>
-    <div style="position:absolute;inset:0;border-radius:50%;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.45)">${ph(i)}</div>
+  const ph=i=>{const st=S.st[i];return st&&st.ph?`<img alt="" src="${st.ph}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block">`:`<div style="width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,#bae6fd,#7dd3fc);display:flex;align-items:center;justify-content:center;font-size:34px">👤</div>`};
+  const avatar=(i,sz,ring,glow)=>`<div style="width:${sz}px;height:${sz}px;margin:0 auto 8px;position:relative;z-index:2">
+    <div style="position:absolute;inset:-7px;border-radius:50%;background:${ring};box-shadow:0 0 0 3px #fff,0 0 22px ${glow}"></div>
+    <div style="position:absolute;inset:0;border-radius:50%;overflow:hidden;background:#fff;border:3px solid #fff">${ph(i)}</div>
   </div>`;
 
   const top3=rows.slice(0,3),rest=rows.slice(3);
-  const order=[1,0,2];
-  const heights=[168,210,148];
-  const sizes=[78,100,72];
-  const pod=top3.length?`<div style="direction:ltr;display:flex;justify-content:center;align-items:flex-end;gap:14px;padding:28px 24px 0;min-height:320px">${order.map(k=>{
+  /* visual LTR order on podium: 3rd (left) | 1st (center) | 2nd (right) */
+  const vis=[2,0,1];
+  const H=[120,168,138];
+  const SZ=[72,96,78];
+  const BG=['linear-gradient(180deg,#fdba74 0%,#ea580c 55%,#c2410c 100%)','linear-gradient(180deg,#fde047 0%,#f5b301 45%,#d97706 100%)','linear-gradient(180deg,#e2e8f0 0%,#94a3b8 50%,#64748b 100%)'];
+  const RING=['#fb923c','#f5b301','#94a3b8'];
+  const GLOW=['rgba(251,146,60,.55)','rgba(245,179,1,.65)','rgba(148,163,184,.5)'];
+
+  const podHtml=top3.length?`<div style="direction:ltr;display:flex;justify-content:center;align-items:flex-end;gap:10px;padding:8px 18px 0;min-height:300px">${vis.map((k,vi)=>{
     const r=top3[k];if(!r)return'';
     const is1=k===0;
-    return `<div style="flex:1;max-width:230px;text-align:center;direction:rtl;position:relative">
-      ${is1?`<div style="position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:34px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.4))">👑</div>`:''}
-      ${ring(r.i,sizes[k],metal[k],metalDark[k])}
-      <div style="font-weight:900;font-size:${is1?19:15}px;color:#fff;line-height:1.35;text-shadow:0 2px 8px rgba(0,0,0,.5);margin-bottom:2px">${E(r.n)}</div>
-      <div style="font-size:12px;color:#fde68a;margin-bottom:8px;font-weight:700">تراز ${rp(r.t)}</div>
-      <div style="height:${heights[k]}px;border-radius:18px 18px 0 0;background:
-        linear-gradient(180deg,${metal[k]} 0%,${metalDark[k]} 55%,#0b1220 100%);
-        color:#fff;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;
-        box-shadow:inset 0 2px 0 rgba(255,255,255,.45),0 -8px 30px rgba(0,0,0,.35);
-        border:1px solid rgba(255,255,255,.2);border-bottom:0;position:relative;overflow:hidden">
-        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.22),transparent 40%,rgba(0,0,0,.15));pointer-events:none"></div>
-        <span style="font-size:${is1?28:22}px;line-height:1;position:relative">${medals[k]}</span>
-        <span style="font-size:${is1?56:42}px;line-height:1;position:relative;letter-spacing:-1px">${fd(r.rk)}</span>
-        <span style="font-size:11px;opacity:.85;position:relative;margin-top:4px">رتبه</span>
+    return `<div style="flex:1;max-width:220px;text-align:center;direction:rtl;position:relative">
+      ${is1?`<div style="position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:36px;z-index:3;filter:drop-shadow(0 3px 6px rgba(0,0,0,.2))">👑</div>`:''}
+      ${is1?`<div style="position:absolute;top:20px;left:50%;transform:translateX(-50%);width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(253,224,71,.55),transparent 70%);z-index:0"></div>`:''}
+      ${avatar(r.i,SZ[k],RING[k],GLOW[k])}
+      <div style="font-weight:900;font-size:${is1?18:14}px;color:#0f172a;line-height:1.35;margin-bottom:2px">${E(r.n)}</div>
+      <div style="display:inline-block;background:#fff;border-radius:999px;padding:2px 12px;font-size:12px;font-weight:800;color:#b45309;box-shadow:0 2px 8px rgba(0,0,0,.08);margin-bottom:8px">تراز ${rp(r.t)}</div>
+      <div style="height:${H[k]}px;border-radius:16px 16px 0 0;background:${BG[k]};color:#fff;font-weight:900;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.4),0 -6px 20px rgba(0,0,0,.12);position:relative;overflow:hidden;border:2px solid rgba(255,255,255,.5);border-bottom:0">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.3),transparent 45%);pointer-events:none"></div>
+        <span style="font-size:${is1?26:20}px;position:relative;line-height:1">${medals[k]}</span>
+        <span style="font-size:${is1?52:40}px;position:relative;line-height:1;letter-spacing:-1px;text-shadow:0 2px 0 rgba(0,0,0,.15)">${fd(r.rk)}</span>
       </div>
     </div>`;
   }).join('')}</div>
-  <div style="height:14px;margin:0 20px;background:linear-gradient(90deg,#1e293b,#f5b301,#1e293b);border-radius:0 0 10px 10px;box-shadow:0 10px 28px rgba(0,0,0,.4)"></div>`:'';
+  <div style="height:12px;margin:0 16px;background:linear-gradient(90deg,#0d9488,#14b8a6,#0d9488);border-radius:0 0 10px 10px;box-shadow:0 6px 16px rgba(13,148,136,.25)"></div>`:'';
 
-  const restHtml=rest.length?`<div style="display:flex;justify-content:center;gap:18px;flex-wrap:wrap;padding:22px 20px 6px">${rest.map((r,i)=>{
+  const restHtml=rest.length?`<div style="display:flex;justify-content:center;gap:14px;flex-wrap:wrap;padding:18px 16px 4px">${rest.map((r,i)=>{
     const k=i+3;
-    return `<div style="width:170px;text-align:center;background:linear-gradient(165deg,#0f172a,#1e293b);border:1px solid rgba(253,230,138,.35);border-radius:20px;padding:16px 12px;box-shadow:0 10px 28px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08)">
-      ${ring(r.i,68,metal[k],metalDark[k])}
-      <div style="font-weight:800;font-size:14px;color:#fff">${E(r.n)}</div>
-      <div style="font-size:12px;color:#fde68a;margin:6px 0 4px">رتبه ${fd(r.rk)} · تراز <b>${rp(r.t)}</b></div>
+    const colors=k===3?['#0d9488','#ccfbf1']:['#2563eb','#dbeafe'];
+    return `<div style="width:168px;text-align:center;background:#fff;border-radius:18px;padding:14px 10px;box-shadow:0 8px 24px rgba(15,23,42,.08);border:2px solid ${colors[0]}">
+      ${avatar(r.i,64,colors[0],'rgba(13,148,136,.35)')}
+      <div style="font-weight:800;font-size:14px;color:#0f172a">${E(r.n)}</div>
+      <div style="margin:6px 0;font-size:12px;color:#64748b">رتبه ${fd(r.rk)} · <b style="color:#0d9488">تراز ${rp(r.t)}</b></div>
       <div style="font-size:22px">${medals[k]}</div>
     </div>`;
   }).join('')}</div>`:'';
 
-  const detail=rows.map((r,k)=>`<tr>
-    <td style="text-align:center;font-size:22px;padding:12px 6px">${medals[k]}</td>
-    <td style="text-align:center"><span style="display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:linear-gradient(145deg,${metal[k]},${metalDark[k]});color:#0b1220;font-weight:900;box-shadow:0 2px 8px rgba(0,0,0,.25)">${fd(r.rk)}</span></td>
-    <td style="text-align:right;padding:10px 8px">${av(r.i,38)}<b style="color:#0f172a">${E(r.n)}</b></td>
-    <td style="text-align:center"><b style="color:#b45309;font-size:18px">${rp(r.t)}</b></td>
-    <td style="text-align:center;color:#334155">${rp(r.ep)}</td>
-    <td style="text-align:center;color:#334155">${rp(r.hp)}</td>
-    <td style="text-align:center;color:#334155">${rp(r.ap)}</td>
-  </tr>`).join('');
+  const detail=rows.map((r,k)=>{
+    const bg=k===0?'#fef9c3':k===1?'#f1f5f9':k===2?'#ffedd5':k===3?'#ccfbf1':'#dbeafe';
+    return `<tr style="background:${bg}">
+      <td style="text-align:center;font-size:20px;padding:10px 4px">${medals[k]}</td>
+      <td style="text-align:center"><span style="display:inline-flex;width:34px;height:34px;align-items:center;justify-content:center;border-radius:50%;background:#0f172a;color:#fff;font-weight:900;font-size:14px">${fd(r.rk)}</span></td>
+      <td style="text-align:right;padding:8px">${av(r.i,34)}<b>${E(r.n)}</b></td>
+      <td style="text-align:center"><b style="color:#b45309;font-size:16px">${rp(r.t)}</b></td>
+      <td style="text-align:center">${rp(r.ep)}</td>
+      <td style="text-align:center">${rp(r.hp)}</td>
+      <td style="text-align:center">${rp(r.ap)}</td>
+    </tr>`;
+  }).join('');
 
-  const css=`*{box-sizing:border-box}body{margin:0;background:#0b1220;font-family:Yekan,Vazirmatn,Tahoma,system-ui,sans-serif;color:#e2e8f0;line-height:1.7}
-  .pg{margin:0 auto;background:linear-gradient(180deg,#0b1220 0%,#111827 40%,#0f172a 100%);overflow:hidden}
-  .hero{position:relative;padding:32px 20px 18px;text-align:center;background:
-    radial-gradient(ellipse at 50% -10%,rgba(245,179,1,.35),transparent 55%),
-    radial-gradient(ellipse at 10% 40%,rgba(13,148,136,.2),transparent 40%),
-    radial-gradient(ellipse at 90% 30%,rgba(37,99,235,.18),transparent 40%),
-    linear-gradient(160deg,#0b1f4d 0%,#0b1220 60%,#020617 100%);
-    overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:0;background-image:
-    linear-gradient(rgba(253,230,138,.06) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(253,230,138,.06) 1px,transparent 1px);
-    background-size:28px 28px;opacity:.5;pointer-events:none}
-  .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,transparent,#f5b301,transparent)}
-  .badge{display:inline-block;background:linear-gradient(135deg,rgba(245,179,1,.25),rgba(245,179,1,.08));border:1px solid rgba(245,179,1,.55);color:#fde68a;border-radius:999px;padding:5px 18px;font-size:13px;font-weight:700;letter-spacing:.3px;margin-top:10px;box-shadow:0 0 24px rgba(245,179,1,.2)}
-  .hero h1{margin:10px 0 4px;font-size:30px;font-weight:900;color:#fff;text-shadow:0 4px 20px rgba(0,0,0,.5)}
-  .hero h2{margin:0;font-size:18px;font-weight:700;color:#fbbf24}
-  .stars{font-size:20px;letter-spacing:10px;color:#fde68a;opacity:.9;margin-bottom:6px}
-  .sub{font-size:13px;color:#94a3b8;position:relative}
-  .sec{padding:8px 18px 6px}
-  .sec h3{margin:14px 0 10px;font-size:15px;color:#fde68a;display:flex;align-items:center;gap:8px}
-  .sec h3::before{content:"";width:4px;height:16px;border-radius:2px;background:linear-gradient(#f5b301,#b45309)}
-  table.rn5{width:100%;border-collapse:collapse;background:rgba(255,255,255,.96);border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.35)}
-  table.rn5 th{background:linear-gradient(135deg,#0b1f4d,#1e3a8a);color:#fde68a;padding:12px 6px;font-size:12px;font-weight:700}
-  table.rn5 td{padding:10px 6px;border-bottom:1px solid #f1f5f9;font-size:13px;color:#0f172a}
-  table.rn5 tr:last-child td{border-bottom:0}
-  table.rn5 tr:nth-child(even) td{background:#fffbeb}
-  .foot{padding:16px 20px 22px;text-align:center;color:#64748b;font-size:11px}
-  .orn{height:6px;background:linear-gradient(90deg,#b45309,#f5b301,#fde68a,#f5b301,#b45309);opacity:.9}
+  const school=I.school?E(I.school):'آکادمی ایران';
+  const teacher=I.teacher?E(I.teacher):'';
+  const css=`*{box-sizing:border-box}
+  body{margin:0;font-family:Yekan,Vazirmatn,Tahoma,system-ui,sans-serif;color:#0f172a;line-height:1.7;background:#e0f2fe}
+  .pg{width:760px;margin:0 auto;background:linear-gradient(180deg,#e0f2fe 0%,#f0fdfa 45%,#fff7ed 100%);overflow:hidden}
+  .topbar{padding:14px 20px 6px;text-align:center;font-size:13px;color:#0f766e;font-weight:700}
+  .hero{position:relative;text-align:center;padding:10px 16px 6px}
+  .badge-champ{display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fef08a,#f5b301 55%,#d97706);box-shadow:0 8px 28px rgba(217,119,6,.35),inset 0 2px 0 rgba(255,255,255,.5);font-size:36px;margin-bottom:6px}
+  .hero h1{margin:4px 0 2px;font-size:28px;font-weight:900;color:#0f172a}
+  .ribbon{display:inline-block;margin-top:8px;background:linear-gradient(90deg,#f97316,#f5b301);color:#fff;font-weight:800;font-size:15px;padding:6px 28px;border-radius:999px;box-shadow:0 4px 14px rgba(249,115,22,.3);position:relative}
+  .rays{position:absolute;left:50%;top:0;transform:translateX(-50%);width:280px;height:160px;background:conic-gradient(from 0deg at 50% 100%,transparent 0deg,rgba(253,224,71,.25) 20deg,transparent 40deg,rgba(253,224,71,.2) 60deg,transparent 80deg,rgba(253,224,71,.25) 100deg,transparent 120deg);pointer-events:none;z-index:0}
+  .stars{color:#f5b301;letter-spacing:8px;font-size:16px;margin-bottom:2px}
+  .sec{padding:10px 18px 6px}
+  .sec h3{margin:12px 0 8px;font-size:15px;color:#0f766e;font-weight:800}
+  table.rn5{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 24px rgba(15,23,42,.08)}
+  table.rn5 th{background:linear-gradient(135deg,#0d9488,#0f766e);color:#fff;padding:10px 6px;font-size:12px}
+  table.rn5 td{padding:8px 6px;border-bottom:1px solid #e2e8f0;font-size:13px}
+  .foot{text-align:center;padding:14px 18px 20px;font-size:11px;color:#64748b}
+  .geo{position:absolute;border-radius:12px;opacity:.35;pointer-events:none}
   `;
-  const body=`<div class="orn"></div>
-  <div class="hero">
-    <div class="stars">✦ ★ ✦ ★ ✦</div>
-    <div class="sub">${I.school?E(I.school):'آکادمی ایران'}${I.teacher?' — استاد '+E(I.teacher):''}</div>
-    <h1>🏆 تالار افتخار ماه</h1>
-    <h2>${E(lab)}</h2>
-    <div class="badge">پنج قهرمان برتر کلاس</div>
-  </div>
-  ${pod}
-  ${restHtml}
-  <div class="sec">
-    <h3>جزئیات امتیازها</h3>
-    <table class="rn5"><tr><th></th><th>رتبه</th><th>نام</th><th>تراز کل</th><th>آزمون</th><th>تکالیف</th><th>حضور</th></tr>${detail}</table>
-  </div>
-  <div class="foot">امتیازها و رتبه‌ها فقط بر اساس ثبت‌های همین ماه محاسبه شده‌اند · ${E(new Date().toLocaleDateString('fa-IR'))}<br>آکادمی ایران — دفتر مدیریت کلاسی</div>
-  <div class="orn"></div>`;
-
-  return `<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>${fontCss()}${css}</style></head><body><div class="pg" style="width:760px">${body}</div></body></html>`;
+  const body=`<div class="pg">
+    <div style="height:6px;background:linear-gradient(90deg,#0d9488,#f5b301,#fb923c,#0d9488)"></div>
+    <div class="topbar">${school}${teacher?' — استاد '+teacher:''}</div>
+    <div class="hero">
+      <div class="rays"></div>
+      <div class="stars">✦ ★ ✦</div>
+      <div class="badge-champ" style="position:relative;z-index:1">🏆</div>
+      <h1 style="position:relative;z-index:1">نفرات برتر ماه</h1>
+      <div class="ribbon" style="position:relative;z-index:1">${E(lab)}</div>
+    </div>
+    ${podHtml}
+    ${restHtml}
+    <div class="sec">
+      <h3>📊 جزئیات امتیازها</h3>
+      <table class="rn5"><tr><th></th><th>رتبه</th><th>نام</th><th>تراز کل</th><th>آزمون</th><th>تکالیف</th><th>حضور</th></tr>${detail}</table>
+    </div>
+    <div class="foot">امتیازها فقط بر اساس ثبت‌های همین ماه محاسبه شده‌اند · ${E(new Date().toLocaleDateString('fa-IR'))}<br>آکادمی ایران — دفتر مدیریت کلاسی</div>
+    <div style="height:6px;background:linear-gradient(90deg,#0d9488,#f5b301,#fb923c,#0d9488)"></div>
+  </div>`;
+  return `<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><style>${fontCss()}${css}</style></head><body>${body}</body></html>`;
 }
 async function rmPosterSend(y,m){
   const rows=rmPosterRows(y,m);
