@@ -1125,9 +1125,9 @@ function rkpBox(y,m){const pr=rkPer(y,m),pk=y+'/'+m;return `<div class="k2"><b>�
 function rmBox(){const ds=rdCur(),cur=rmYM(ds),ms=rmList(),tn=rgNum(rgNf(tdy())),ty=Math.floor(tn/10000),tm=Math.floor(tn/100)%100,multi=ms.some(x=>x[0]!=ms[0][0]);
  const chips=ms.map(x=>`<button type="button" class="chip${x[0]==cur[0]&&x[1]==cur[1]?' on':''}" data-a="rmo:${x[0]}/${x[1]}">${MNM[x[1]-1]}${multi?' '+fd(x[0]):''}${x[0]==ty&&x[1]==tm?' (ماه جاری)':''}</button>`).join('');
  const past=ms.filter(x=>!(x[0]==ty&&x[1]==tm)).reverse();
- const hist=past.length?past.map(x=>{const ld=rqLast(x[0],x[1]),rows=rdRows(rdPeek(ld)).filter(r=>r.t!=null).slice(0,3),md=['🥇','🥈','🥉'];
-  return `<div class="k2" style="margin:6px 0"><div class="bar" style="align-items:center;margin-bottom:4px"><b style="flex:1">📅 ${E(rmName(x[0],x[1]))}</b><button type="button" class="chip" data-a="rmo:${x[0]}/${x[1]}">مشاهده‌ی کامل ›</button></div>${rows.length?rows.map((r,k)=>`<div class="m">${md[k]} رتبه ${fd(r.rk)}: <b data-nomd>${E(r.n)}</b> — ${rp(r.t)} امتیاز</div>`).join(''):'<div class="m">در این ماه امتیازی ثبت نشده است.</div>'}</div>`}).join(''):'<div class="m" style="margin-top:6px">هنوز ماهی تمام نشده است. با پایان هر ماه، رتبه‌ها و امتیازهای همان ماه خودکار در همین‌جا ثبت و نگهداری می‌شود.</div>';
- return `<div class="k2"><b>🗓 رتبه‌بندی ماهانه — ${E(rmName(cur[0],cur[1]))}</b><div class="m" style="margin:4px 0 8px">امتیازها و رتبه‌ها فقط در بازه‌ی محاسبه‌ی همین ماه (پیش‌فرض: اول تا آخر ماه؛ قابل‌تنظیم در کادر زیر) حساب می‌شوند و با شروع ماه جدید دوباره از صفر شروع می‌شود. هر ماه را انتخاب کنید تا نتیجه‌ی نهایی همان ماه را ببینید.</div><div class="cb" style="flex-wrap:wrap">${chips}</div></div>${rkpBox(cur[0],cur[1])}<details class="k2"><summary><b>📚 سوابق ماهانه (ماه‌های گذشته)</b></summary>${hist}</details>`}
+ const hist=past.length?past.map(x=>{const ld=rqLast(x[0],x[1]),rows=rdRows(rdPeek(ld)).filter(r=>r.t!=null).slice(0,5),md=['🥇','🥈','🥉','4️⃣','5️⃣'];
+  return `<div class="k2" style="margin:6px 0"><div class="bar" style="align-items:center;margin-bottom:4px;flex-wrap:wrap;gap:6px"><b style="flex:1">📅 ${E(rmName(x[0],x[1]))}</b><button type="button" class="chip" data-a="rmo:${x[0]}/${x[1]}">مشاهده‌ی کامل ›</button><button type="button" class="chip" data-a="rmp:${x[0]}/${x[1]}" style="background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff;border-color:#0f766e">📸 گزارش تصویری</button></div>${rows.length?rows.map((r,k)=>`<div class="m" style="display:flex;align-items:center;gap:6px">${md[k]} رتبه ${fd(r.rk)}: ${av(r.i,22)}<b data-nomd>${E(r.n)}</b> — ${rp(r.t)} امتیاز</div>`).join(''):'<div class="m">در این ماه امتیازی ثبت نشده است.</div>'}</div>`}).join(''):'<div class="m" style="margin-top:6px">هنوز ماهی تمام نشده است. با پایان هر ماه، رتبه‌ها و امتیازهای همان ماه خودکار در همین‌جا ثبت و نگهداری می‌شود.</div>';
+ return `<div class="k2"><b>🗓 رتبه‌بندی ماهانه — ${E(rmName(cur[0],cur[1]))}</b><div class="m" style="margin:4px 0 8px">امتیازها و رتبه‌ها فقط در بازه‌ی محاسبه‌ی همین ماه (پیش‌فرض: اول تا آخر ماه؛ قابل‌تنظیم در کادر زیر) حساب می‌شوند و با شروع ماه جدید دوباره از صفر شروع می‌شود. هر ماه را انتخاب کنید تا نتیجه‌ی نهایی همان ماه را ببینید. تغییر در ماه‌های بعد روی امتیاز و رتبهٔ ماه‌های قبل اثر نمی‌گذارد.</div><div class="cb" style="flex-wrap:wrap">${chips}</div><div class="bar" style="margin-top:8px"><button type="button" class="chip" data-a="rmp:${cur[0]}/${cur[1]}" style="background:linear-gradient(135deg,#0f766e,#134e4a);color:#fff;border-color:#0f766e">📸 گزارش تصویری نفرات برتر این ماه</button></div></div>${rkpBox(cur[0],cur[1])}<details class="k2"><summary><b>📚 سوابق ماهانه (ماه‌های گذشته)</b></summary>${hist}</details>`}
 function rdBox(){const V=rdView(),ds=V.ds,isT=ds===rgNf(tdy()),tm=V.sn?new Date(V.sn.t).toLocaleString('fa-IR',{dateStyle:'medium',timeStyle:'short'}):'';
  let info='';
  if(V.fut)info='<span style="color:#dc2626">این تاریخ هنوز نرسیده است و رتبه‌ای برای آن ثبت نمی‌شود. روز دیگری را انتخاب کنید.</span>';
@@ -1142,6 +1142,106 @@ const mx=Math.max(1,...D.rows.filter(r=>r.t!=null).map(r=>r.t));
 return D.rows.map(r=>`<div class="k2"><div class="bar" style="margin-bottom:6px;align-items:center"><span style="flex:0 0 40px;height:40px;border-radius:50%;background:${rnBC(r.rk)};color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800">${fd(r.rk)}</span>${av(r.i,40)}<b style="flex:3;margin-inline-start:10px">${E(r.n)}</b><div style="flex:1;text-align:left;line-height:1.5"><b>${rp(r.t)}</b>${G.on&&G.ok?`<div style="font-size:12.5px">${rgB(G,r.i)}</div>`:''}</div></div><div style="height:6px;background:var(--l);border-radius:3px;overflow:hidden"><div style="height:100%;width:${r.t==null?0:Math.max(0,Math.min(100,r.t/mx*100))}%;background:${rnBC(r.rk<=3?r.rk:1)}"></div></div><div class="m" style="margin-top:6px">آزمون: <b>${rp(r.ep)}</b> | تکالیف (شاخص ${fd(gcSrc('hw')+1)}): <b>${rp(r.hp)}</b> | شایستگی عمومی: <b style="color:#15803d">＋${fd(r.gp)}</b> <b style="color:#b91c1c">－${fd(r.gq)}</b> | دروس: <b style="color:#15803d">＋${fd(r.sp)}</b> <b style="color:#b91c1c">－${fd(r.sq)}</b> | حضور: <b>${rp(r.ap)}</b></div></div>`).join('')}
 function vrn(){const W=rnW(),wi=(k,t,v)=>`<div class="bar"><span class="m" style="flex:3">${t}</span><input type="number" min="0" step="any" inputmode="decimal" data-in="${k}" value="${v}" style="flex:1"></div>`;
 return `<div style="text-align:center">${rnTr(84,'a')}<h3 style="margin:4px 0">رتبه‌بندی ماهانه‌ی دانش‌آموزان (از ۱ تا ${fd(S.st.length)})</h3><p class="m" style="margin:0 0 8px">بر اساس مجموع امتیازهای آزمون‌ها، تکالیف، مثبت و منفی‌ها و حضور در همان ماه؛ هر ماه از صفر شروع می‌شود و رتبه‌ی هر روز جداگانه ذخیره می‌شود</p></div><details class="k2"><summary><b>نحوه محاسبه و امتیازها (قابل تغییر)</b></summary><div class="m"><b>تراز ماه = مجموع امتیازهای ثبت‌شده از روز اول همان ماه تا آن روز.</b> هر عدد را می‌توانید تغییر دهید؛ با تغییر، رتبه‌ی همه‌ی روزها و ماه‌ها خودکار دوباره محاسبه می‌شود. آزمون بر اساس نمره‌ی اولیه (بدون اثر تکلیف) حساب می‌شود. در برابری امتیاز، رتبه یکسان است و ترتیب نمایش بر اساس امتیاز آزمون، سپس تکالیف است.</div><b style="display:block;margin-top:8px">📘 امتیازهای دروس</b><div class="m" style="margin:4px 0 6px">بدون ضریب: هر امتیاز مثبت ＋۱ و هر امتیاز منفی －۱.</div><b style="display:block;margin-top:8px">🌟 شایستگی‌های عمومی</b><div class="m" style="margin:4px 0 6px">بدون ضریب: هر امتیاز مثبت ＋۱ و هر امتیاز منفی －۱ (مثلاً ۵ امتیاز قهرمانی برای هر عضو تیم = ＋۵).</div><b style="display:block;margin-top:8px">✅ تکالیف روزانه</b><div class="m" style="margin:4px 0 6px">امتیاز تکالیف از شایستگی‌های عمومی، شاخص ${fd(gcSrc('hw')+1)} (${E(GCI[gcSrc('hw')].n)}) می‌آید: هر روز ✓ تکلیف ＋۱ و هر ✗ －۱، بدون ضریب.</div><b style="display:block;margin-top:8px">📝 هر آزمون</b>${wi('rnwe1','خیلی خوب',W.e1)}${wi('rnwe2','خوب',W.e2)}${wi('rnwe3','قابل قبول',W.e3)}${wi('rnwe4','نیاز به تلاش بیشتر',W.e4)}<b style="display:block;margin-top:8px">🙋 حضور روزانه</b>${wi('rnwap','هر روز حضور (حاضر، با تأخیر و غیبت موجه — هر سه یکسان)',W.ap)}${wi('rnwaa','هر روز غیبت غیرموجه (کم می‌شود؛ پیش‌فرض ۰ یعنی امتیازی نمی‌گیرد)',W.aa)}<button type="button" class="chip" style="margin-top:10px" data-a="rnreset">↩ بازگشت به مقدارهای پیش‌فرض</button></details>${rmBox()}${rdBox()}<div id="rnl">${rnList()}</div>`}
+
+/* ===== پوستر تصویری نفرات برتر ماه (گزارش تصویری سوابق ماهانه) ===== */
+function rmPosterRows(y,m){
+  const ld=rqLast(y,m);
+  return rdRows(rdPeek(ld)).filter(r=>r.t!=null).slice(0,5);
+}
+function rmPosterCap(y,m){
+  const rows=rmPosterRows(y,m),I=inf(),lab=rmName(y,m);
+  if(!rows.length)return '🏆 نفرات برتر '+lab;
+  const lines=['🏆 نفرات برتر ماه '+lab+(I.school?' — '+I.school:''),'',];
+  const md=['🥇','🥈','🥉','4️⃣','5️⃣'];
+  rows.forEach((r,k)=>lines.push(md[k]+' رتبه '+fd(r.rk)+': '+r.n+' — تراز '+rp(r.t)));
+  lines.push('');
+  if(I.teacher)lines.push('معلم: '+I.teacher);
+  lines.push('آکادمی ایران — دفتر مدیریت کلاسی');
+  return lines.join('\\n');
+}
+function rmPosterCard(y,m){
+  const I=inf(),rows=rmPosterRows(y,m),lab=rmName(y,m);
+  const medals=['🥇','🥈','🥉','4️⃣','5️⃣'];
+  const podiumColors=['#f5b301','#94a3b8','#b45309','#0f766e','#1e40af'];
+  const podiumH=[150,120,100,80,70];
+  if(!rows.length){
+    return rcPage(rcCss('#0b1f4d','#f5b301','#fff8e1','#fde68a'),720,
+      rcHead(I,'نفرات برتر ماه',lab,[])+`<div class="lg" style="padding:40px;text-align:center">در این ماه هنوز امتیازی ثبت نشده است.</div>`+rcFoot(I));
+  }
+  // Champion style layout: big header, podium top3, then 4-5 cards
+  const top3=rows.slice(0,3);
+  const rest=rows.slice(3);
+  const ph=i=>{const st=S.st[i];return st&&st.ph?`<img alt="" src="${st.ph}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`:`<div style="width:100%;height:100%;border-radius:50%;background:linear-gradient(145deg,#e2e8f0,#cbd5e1);display:flex;align-items:center;justify-content:center;font-size:28px;color:#64748b">👤</div>`};
+  const avatar=(i,sz,ring)=>`<div style="width:${sz}px;height:${sz}px;border-radius:50%;overflow:hidden;margin:0 auto 8px;box-shadow:0 0 0 4px ${ring},0 8px 24px rgba(0,0,0,.25)">${ph(i)}</div>`;
+  // podium order visual: 2,1,3
+  const podOrder=[1,0,2];
+  const pod=top3.length?`<div style="direction:ltr;display:flex;justify-content:center;align-items:flex-end;gap:12px;padding:20px 28px 0;min-height:280px">${podOrder.map(k=>{
+    const r=top3[k];if(!r)return'';
+    const is1=k===0;
+    return `<div style="flex:1;max-width:220px;text-align:center;direction:rtl">
+      ${avatar(r.i,is1?92:72,podiumColors[k])}
+      <div style="font-weight:800;font-size:${is1?18:15}px;color:#0b1f4d;line-height:1.4;margin-bottom:2px">${E(r.n)}</div>
+      <div style="font-size:13px;color:#64748b;margin-bottom:6px">تراز <b style="color:#b45309">${rp(r.t)}</b></div>
+      <div style="height:${podiumH[k]}px;border-radius:14px 14px 0 0;background:linear-gradient(180deg,${podiumH[k]?podiumColors[k]:'#ccc'},${podiumColors[k]}99);color:#fff;font-weight:900;font-size:${is1?52:40}px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 -4px 20px rgba(0,0,0,.15)">
+        <span style="font-size:22px;line-height:1">${medals[k]}</span>
+        <span>${fd(r.rk)}</span>
+      </div>
+    </div>`;
+  }).join('')}</div>
+  <div style="height:10px;margin:0 24px;background:linear-gradient(90deg,#0b1f4d,#1e3a8a,#0b1f4d);border-radius:0 0 8px 8px;box-shadow:0 6px 16px rgba(11,31,77,.35)"></div>`:'';
+
+  const restHtml=rest.length?`<div style="display:flex;justify-content:center;gap:16px;flex-wrap:wrap;padding:20px 24px 8px">${rest.map((r,i)=>{
+    const k=i+3;
+    return `<div style="width:160px;text-align:center;background:linear-gradient(165deg,#fff,#f8fafc);border:1px solid #e2e8f0;border-radius:16px;padding:14px 10px;box-shadow:0 4px 14px rgba(0,0,0,.08)">
+      ${avatar(r.i,64,podiumColors[k])}
+      <div style="font-weight:800;font-size:14px;color:#0b1f4d">${E(r.n)}</div>
+      <div style="font-size:12px;color:#64748b;margin:4px 0">رتبه ${fd(r.rk)} · تراز <b style="color:#0f766e">${rp(r.t)}</b></div>
+      <div style="font-size:20px">${medals[k]}</div>
+    </div>`;
+  }).join('')}</div>`:'';
+
+  const detail=rows.map((r,k)=>`<tr style="background:${k%2?'#fffbeb':'#fff'}">
+    <td style="text-align:center;font-size:20px">${medals[k]}</td>
+    <td style="text-align:center"><b style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;background:${podiumColors[k]};color:#fff">${fd(r.rk)}</b></td>
+    <td class="nm">${av(r.i,36)}<b>${E(r.n)}</b></td>
+    <td style="text-align:center"><b style="color:#b45309;font-size:17px">${rp(r.t)}</b></td>
+    <td style="text-align:center">${rp(r.ep)}</td>
+    <td style="text-align:center">${rp(r.hp)}</td>
+    <td style="text-align:center">${rp(r.ap)}</td>
+  </tr>`).join('');
+
+  const css=rcCss('#0b1f4d','#f5b301','#fff8e1','#fde68a')+`
+    .champ-bg{background:radial-gradient(ellipse at 50% 0%,#1e3a8a 0%,#0b1f4d 55%,#07122e 100%);color:#fff;padding:28px 20px 12px;text-align:center;position:relative;overflow:hidden}
+    .champ-bg::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,rgba(245,179,1,.18),transparent 40%),radial-gradient(circle at 80% 20%,rgba(45,212,191,.12),transparent 35%);pointer-events:none}
+    .champ-bg h1{margin:8px 0 4px;font-size:28px;font-weight:800;letter-spacing:.3px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+    .champ-bg h2{margin:0;font-size:18px;font-weight:600;color:#fde68a}
+    .champ-stars{font-size:22px;letter-spacing:8px;opacity:.9;margin-bottom:4px}
+    table.rn5{width:100%;border-collapse:collapse;margin:8px 0}
+    table.rn5 th{background:#0b1f4d;color:#fde68a;padding:10px 6px;font-size:13px}
+    table.rn5 td{padding:10px 6px;border-bottom:1px solid #fde68a44;font-size:14px}
+    table.rn5 .nm{text-align:right}
+  `;
+  const body=`<div class="champ-bg">
+    <div class="champ-stars">✦ ★ ✦</div>
+    <div style="font-size:13px;opacity:.85">${I.school?E(I.school):'آکادمی ایران'}${I.teacher?' — '+E(I.teacher):''}</div>
+    <h1>🏆 نفرات برتر ماه</h1>
+    <h2>${E(lab)}</h2>
+    <div style="margin-top:10px;display:inline-block;background:rgba(245,179,1,.2);border:1px solid rgba(245,179,1,.5);border-radius:999px;padding:4px 18px;font-size:13px;color:#fde68a">پنج رتبهٔ اول کلاس</div>
+  </div>
+  ${pod}
+  ${restHtml}
+  <div style="padding:8px 20px 4px"><h3 style="margin:12px 0 8px;color:#0b1f4d;font-size:16px">📊 جزئیات امتیازها</h3>
+  <table class="rn5"><tr><th></th><th>رتبه</th><th>نام</th><th>تراز کل</th><th>آزمون</th><th>تکالیف</th><th>حضور</th></tr>${detail}</table></div>
+  <div class="lg" style="padding:12px 20px 20px;color:#64748b;font-size:12px;text-align:center">امتیازها و رتبه‌ها فقط بر اساس ثبت‌های همین ماه محاسبه شده‌اند · ${E(new Date().toLocaleDateString('fa-IR'))}</div>`+rcFoot(I);
+
+  return rcPage(css,760,body);
+}
+async function rmPosterSend(y,m){
+  const rows=rmPosterRows(y,m);
+  if(!rows.length){alert('در این ماه هنوز امتیازی ثبت نشده است.');return}
+  await shareImg(TH(rmPosterCard(y,m),'rmp'),'nafarat-bartar-'+MNM[m-1]+'-'+y+'-'+stamp(),rmPosterCap(y,m));
+}
+
 function rnCard(){const I=inf(),V=rdView(),D={rows:V.rows,W:V.W},GR={on:true,ok:V.ok,gm:V.gm,la:fd(V.pds),lb:fd(V.ds)},rows=D.rows.slice(0,10),W=D.W,css=rcCss('#0b1f4d','#f5b301','#fff8e1','#fde68a')+'.st4 .t{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3px 4px}.st4 .t b{line-height:1.3}.st4 .t span{line-height:1.4}',top=rows.slice(0,3),ph=[132,104,84];
 const ok=D.rows.filter(r=>r.t!=null),avg=ok.length?ok.reduce((a,r)=>a+r.t,0)/ok.length:null,mx=Math.max(1,...ok.map(r=>r.t));
 const pod=ok.length?`<div style="direction:ltr;display:flex;justify-content:center;align-items:flex-end;gap:10px;padding:14px 24px 0">${[1,0,2].map(k=>{const r=top[k];if(!r||r.t==null)return'';return `<div style="flex:1;max-width:240px;text-align:center;direction:rtl">${av(r.i,k==0?66:56,'c')}<div style="font-weight:800;font-size:${k==0?17:15}px;color:#0b1f4d;line-height:1.5">${E(r.n)}</div><div style="font-size:13px;color:#64748b;margin-bottom:4px">تراز ${rp(r.t)}</div><div style="height:${ph[k]}px;border-radius:12px 12px 0 0;background:linear-gradient(180deg,${rnBC(k+1)},${rnBC(k+1)}cc);color:#fff;font-weight:800;font-size:44px;display:flex;align-items:center;justify-content:center">${fd(k+1)}</div></div>`}).join('')}</div><div style="height:8px;margin:0 24px;background:#0b1f4d;border-radius:0 0 6px 6px"></div>`:'';
@@ -1611,7 +1711,7 @@ else if(d.a&&d.a.slice(0,4)=='rkp:'){tab='rp';rsub='p';rs=+d.a.slice(4);q='';scr
 else if(d.a&&d.a.slice(0,3)=='bz:'){bulkMake(d.a.slice(3));return}
 else if(d.am){amode=d.am}
 else if(d.at){const[i,j]=d.at.split(',').map(Number),H=S.hm[am],x=H.a[i][j];H.a[i][j]=LPREV?(x==null?3:x===3?2:x===2?0:x===0?1:null):(x==null?1:x===1?0:x===0?2:x===2?3:null);mk('hm')}
-else if(d.a&&d.a.slice(0,4)=='bgs:'){const bi=+d.a.slice(4),bin=document.querySelector('input[data-cf="'+bi+'"],input[data-ptti="'+bi+'"]'),be=CE(cpd||tdy(),false),bt=String(bin?bin.value:(tab=='pt'&&ptk>=0?(ptTs[bi]||''):((be&&be.f&&be.f[bi])||''))).trim();if(!bt){alert(ptk>=0&&tab=='pt'?'کادر «موضوع» این دانش‌آموز خالی است.':'کادر «بازخورد توصیفی» این دانش‌آموز خالی است. ابتدا مورد انضباطی را در آن بنویسید.');return}baleGo('cp',bt);return} else if(d.a&&d.a.slice(0,3)=='bg:'){baleGo(d.a.slice(3));return} else if(d.a&&d.a.slice(0,3)=='bp:'){baleOpen(d.a.slice(3));return} else if(d.a=='brg'){goToday();tab='at';amode='r';scrollTo(0,0)} else if(d.a&&d.a.slice(0,4)=='rmo:'){const q=d.a.slice(4).split('/').map(Number),tn=rgNum(rgNf(tdy()));rnd=(q[0]==Math.floor(tn/10000)&&q[1]==Math.floor(tn/100)%100)?'':rqLast(q[0],q[1])} else if(d.a&&d.a.slice(0,4)=='rpr:'){const q=d.a.slice(4).split('/').map(Number),o=Object.assign({},(S.info&&S.info.rkp)||{});delete o[q[0]+'/'+q[1]];S.info=S.info||{};S.info.rkp=o;rkMC=null;mk('st')} else if(d.a=='rdp'){rnd=rdAdd(rdCur(),-1)} else if(d.a=='rdn'){rnd=rdAdd(rdCur(),1)} else if(d.a=='rdt'){rnd=''} else if(d.a=='rdr'){rdSnap(rdCur(),true)} else if(d.a=='rnreset'){if(confirm('همه‌ی امتیازهای رتبه‌بندی به مقدارهای پیش‌فرض برگردد؟')){S.info=S.info||{};['sp','sq','gp','gq','hy','hn','e1','e2','e3','e4','ap','al','aa','ae'].forEach(k=>{S.info['rnw'+k]=''});mk('st');R()}} else if(d.a=='brm'){S.info=S.info||{};S.info.brm=S.info.brm==='0'?'':'0';mk('st')}
+else if(d.a&&d.a.slice(0,4)=='bgs:'){const bi=+d.a.slice(4),bin=document.querySelector('input[data-cf="'+bi+'"],input[data-ptti="'+bi+'"]'),be=CE(cpd||tdy(),false),bt=String(bin?bin.value:(tab=='pt'&&ptk>=0?(ptTs[bi]||''):((be&&be.f&&be.f[bi])||''))).trim();if(!bt){alert(ptk>=0&&tab=='pt'?'کادر «موضوع» این دانش‌آموز خالی است.':'کادر «بازخورد توصیفی» این دانش‌آموز خالی است. ابتدا مورد انضباطی را در آن بنویسید.');return}baleGo('cp',bt);return} else if(d.a&&d.a.slice(0,3)=='bg:'){baleGo(d.a.slice(3));return} else if(d.a&&d.a.slice(0,3)=='bp:'){baleOpen(d.a.slice(3));return} else if(d.a=='brg'){goToday();tab='at';amode='r';scrollTo(0,0)} else if(d.a&&d.a.slice(0,4)=='rmo:'){const q=d.a.slice(4).split('/').map(Number),tn=rgNum(rgNf(tdy()));rnd=(q[0]==Math.floor(tn/10000)&&q[1]==Math.floor(tn/100)%100)?'':rqLast(q[0],q[1])} else if(d.a&&d.a.slice(0,4)=='rmp:'){const q=d.a.slice(4).split('/').map(Number);rmPosterSend(q[0],q[1]);return} else if(d.a&&d.a.slice(0,4)=='rpr:'){const q=d.a.slice(4).split('/').map(Number),o=Object.assign({},(S.info&&S.info.rkp)||{});delete o[q[0]+'/'+q[1]];S.info=S.info||{};S.info.rkp=o;rkMC=null;mk('st')} else if(d.a=='rdp'){rnd=rdAdd(rdCur(),-1)} else if(d.a=='rdn'){rnd=rdAdd(rdCur(),1)} else if(d.a=='rdt'){rnd=''} else if(d.a=='rdr'){rdSnap(rdCur(),true)} else if(d.a=='rnreset'){if(confirm('همه‌ی امتیازهای رتبه‌بندی به مقدارهای پیش‌فرض برگردد؟')){S.info=S.info||{};['sp','sq','gp','gq','hy','hn','e1','e2','e3','e4','ap','al','aa','ae'].forEach(k=>{S.info['rnw'+k]=''});mk('st');R()}} else if(d.a=='brm'){S.info=S.info||{};S.info.brm=S.info.brm==='0'?'':'0';mk('st')}
 else if(d.a=='aall'){const H=S.hm[am],j=ahd,idx=[],k=am+'|'+j;S.st.forEach((_,i)=>{if(H.a[i][j]==null)idx.push(i)});if(!idx.length)abm='همه خانه‌های روز '+(j+1)+' قبلاً پر شده‌اند.';else{idx.forEach(i=>H.a[i][j]=1);abulk[k]=(abulk[k]||[]).concat(idx);mk('hm');abm='✓ برای '+idx.length+' نفر حاضر ثبت شد. غایب‌ها و تأخیرها را دستی بزنید.'}scj=j}
 else if(d.a=='aclr'){const H=S.hm[am],j=ahd,k=am+'|'+j,old=S.st.map((_,i)=>H.a[i][j]),n=old.filter(x=>x!=null).length,other=old.filter(x=>x!=null&&x!==1).length;if(!n)abm='ستون روز '+(j+1)+' از قبل خالی است.';else{if(other&&!confirm('در ستون این روز '+other+' مورد غایب، تأخیر یا غیبت موجه هم ثبت شده است. همه‌ی خانه‌های این روز پاک شود؟'))return;aclr[k]=old;S.st.forEach((_,i)=>H.a[i][j]=null);delete abulk[k];mk('hm');abm='✓ ستون روز '+(j+1)+' پاک شد. اگر اشتباه بود «بازگردانی ستون» را بزنید.'}scj=j}
 else if(d.a=='aclu'){const H=S.hm[am],j=ahd,k=am+'|'+j;if(aclr[k]){aclr[k].forEach((v,i)=>{if(H.a[i])H.a[i][j]=v});delete aclr[k];mk('hm');abm='✓ ستون بازگردانی شد.'}scj=j}
